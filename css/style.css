@@ -233,7 +233,7 @@ p { margin: 0; }
 
 /* ---------- 章节标题：编号 + 中英标题 + 渐变横线 ---------- */
 .section { position: relative; padding: 64px 0; border-top: 1px solid var(--line); }
-.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.section-head { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 32px; }
 .section-head > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
 .sec-no {
   background: var(--pink);
@@ -253,7 +253,7 @@ p { margin: 0; }
 .sec-title { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; letter-spacing: 0.08em; color: #fff; }
 .sec-en { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--sub); }
 .section-head .line { flex: 1; min-width: 40px; height: 1px; background: linear-gradient(90deg, var(--pink), var(--line), transparent); }
-.section-note { color: var(--sub); font-size: 14px; max-width: 320px; text-align: right; }
+.section-note { color: var(--sub); font-size: 14px; line-height: 1.7; max-width: 100%; text-align: left; overflow-wrap: break-word; word-break: break-word; }
 .section-note:hover { color: var(--pink); }
 
 /* ---------- 作品卡片 ---------- */
@@ -614,7 +614,7 @@ html { scroll-padding-top: 76px; }
   .hero-stats { grid-column: 1 / 3; }
   .hero-stats div { padding: 14px 20px; }
   .section { padding: 48px 0; }
-  .section-head { flex-direction: column; align-items: flex-start; }
+  .section-head { flex-direction: column; align-items: stretch; }
   .section-head .line { display: none; }
   .section-note { text-align: left; }
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
