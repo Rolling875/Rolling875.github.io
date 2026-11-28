@@ -43,14 +43,6 @@ function renderChrome() {
   document.title = document.title.replace("你的名字", SITE.name);
 }
 
-function coverStyle(project) {
-  if (project.cover) {
-    return "background-image:url('" + esc(project.cover) + "')";
-  }
-  return "background:radial-gradient(circle at 28% 22%, " + esc(project.accent) + "66, transparent 62%)," +
-         "linear-gradient(135deg, #1b2030, #0c0f16)";
-}
-
 function tagHtml(tags) {
   if (!tags || !tags.length) return "";
   return '<div class="tags">' + tags.map(function (t) {
@@ -68,14 +60,17 @@ function initIndex() {
   if (!grid) return;
 
   const qr = document.getElementById("wechat-qr");
-  if (qr && SITE.wechatQr) qr.src = SITE.wechatQr;
+  if (qr && SITE.wechatQr) qr.setAttribute("data-src", SITE.wechatQr);
 
   grid.innerHTML = PROJECTS.map(function (p) {
     const monogram = p.cover ? "" : '<span class="cover-monogram">' + esc(p.title.slice(0, 2).toUpperCase()) + "</span>";
     const badges = '<div class="card-badges"><span class="badge">' + esc(p.year) + "</span>" +
       (hasMedia(p) ? '<span class="badge badge-play">▶ 有料</span>' : "") + "</div>";
+    const coverAttr = p.cover
+      ? ' data-cover="' + esc(p.cover) + '"'
+      : ' style="background:radial-gradient(circle at 28% 22%, ' + esc(p.accent) + '66, transparent 62%),linear-gradient(135deg, #1b2030, #0c0f16)"';
     return '<a class="card" style="--card-accent:' + esc(p.accent) + '" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
-      '<div class="card-cover" style="' + coverStyle(p) + '">' + monogram + badges + "</div>" +
+      '<div class="card-cover"' + coverAttr + '>' + monogram + badges + "</div>" +
       '<div class="card-body">' +
         '<p class="card-cat">' + esc(p.category) + "</p>" +
         "<h3>" + esc(p.title) + "</h3>" +
@@ -83,6 +78,17 @@ function initIndex() {
         tagHtml(p.tags) +
       "</div></a>";
   }).join("");
+}
+
+// 作品封面延迟加载：进入作品页时才把 data-cover 换成真实背景图
+function loadCovers() {
+  document.querySelectorAll(".card-cover[data-cover]").forEach(function (el) {
+    const url = el.getAttribute("data-cover");
+    if (url && !el.style.backgroundImage) {
+      el.style.backgroundImage = "url('" + url + "')";
+      el.removeAttribute("data-cover");
+    }
+  });
 }
 
 /* ---------- 详情页 ---------- */
@@ -142,8 +148,10 @@ function initDetail() {
   if (p.attachments && p.attachments.length) {
     html += '<section class="detail-block"><h2>工作及设计文档</h2><div class="attachment-list">' +
       p.attachments.map(function (a) {
+        // 走 SMH 直链：content_disposition=attachment 让手机浏览器强制下载，而非在线打开
+        const url = /^https?:\/\//i.test(a.file) ? a.file : smhDownloadUrl(a.file);
         const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
-        return '<a class="attachment" href="' + esc(a.file) + '"' + save + '><span class="file-icon">↓</span>' +
+        return '<a class="attachment" href="' + esc(url) + '"' + save + ' rel="noopener"><span class="file-icon">↓</span>' +
           '<span class="dtitle">' + esc(a.title) + '</span>' +
           (a.size ? '<span class="dsize">' + esc(a.size) + '</span>' : "") +
           '<span class="daction">下载 ↓</span></a>';
@@ -197,6 +205,16 @@ function initViews() {
   function activate(id, updateHash) {
     views.forEach(function (v) { v.classList.toggle("active", v.id === id); });
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    // 按需加载：只在该页签被打开时才拉取 heavier 资源
+    if (id === "works") loadCovers();
+    if (id === "contact") {
+      const qr = document.getElementById("wechat-qr");
+      if (qr && qr.getAttribute("data-src") && !qr.src) qr.src = qr.getAttribute("data-src");
+    }
+    if (id === "resume") {
+      const frame = document.getElementById("resume-frame");
+      if (frame && frame.getAttribute("data-src") && !frame.src) frame.src = frame.getAttribute("data-src");
+    }
     if (updateHash && history.replaceState) history.replaceState(null, "", "#" + id);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
