@@ -51,7 +51,7 @@ const SMH_DOWNLOAD = {
   host: "https://smh2nd0ry11yifb1.api.tencentsmh.cn",
   library: "smh2nd0ry11yifb1",
   token: "acctk021b7e351fmx0210nywjrnz9serx8tpjad3mpkjvaqymmtutqf3756cc5zxkqpexjxg7flgsfgvd74mnga2a78rflqffln2brjuyxc2uxu43wcu289xa399ae0c",
-  note: "点击链接直接下载原文件，文件名保持不变。文件约 0.3–1.7 GB，建议电脑端操作，手机端请留意流量。"
+  note: "点击链接直接下载视频，视频文件较大，建议电脑端操作，手机请注意流量。"
 };
 
 /* ------------------------------------------------------------
