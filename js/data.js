@@ -51,7 +51,7 @@ const SMH_DOWNLOAD = {
   host: "https://smh2nd0ry11yifb1.api.tencentsmh.cn",
   library: "smh2nd0ry11yifb1",
   token: "acctk021b7e351fmx0210nywjrnz9serx8tpjad3mpkjvaqymmtutqf3756cc5zxkqpexjxg7flgsfgvd74mnga2a78rflqffln2brjuyxc2uxu43wcu289xa399ae0c",
-  note: "点击打开原文件后，用浏览器的「另存为 / 下载」保存到本地。文件约 0.3–1.7 GB，建议电脑端操作，手机端请留意流量。"
+  note: "点击链接直接下载原文件，文件名保持不变。文件约 0.3–1.7 GB，建议电脑端操作，手机端请留意流量。"
 };
 
 /* ------------------------------------------------------------
@@ -110,8 +110,8 @@ const PROJECTS = [
       { title: "支线剧情任务 · 家庭作坊", file: "GST（2023-2026）/GST支线剧情任务-家庭作坊.mp4", size: "1.69 GB" }
     ],
     attachments: [
-      { title: "大世界-郊区-大湿地 TheSwamp（设计表）", file: "docs/gstm-swamp-worldmap.xlsx" },
-      { title: "大世界战场 PVP 玩法-断点都市（设计表）", file: "docs/gstm-pvp-battlefield.xlsx" }
+      { title: "大世界-郊区-大湿地TheSwamp", file: "docs/gstm-swamp-worldmap.xlsx", saveName: "大世界-郊区-大湿地TheSwamp.xlsx" },
+      { title: "大世界战场PVP玩法-断点都市", file: "docs/gstm-pvp-battlefield.xlsx", saveName: "大世界战场PVP玩法-断点都市.xlsx" }
     ]
   },
   {
@@ -142,9 +142,9 @@ const PROJECTS = [
       { title: "剧情关 · 沙漠", file: "PSH（2021-2023）/PSH-剧情关-沙漠.wmv", size: "0.95 GB" }
     ],
     attachments: [
-      { title: "战棋版 · 关卡编辑器设计表", file: "docs/psh-level-editor.xlsx" },
-      { title: "关卡难度二维表", file: "docs/psh-difficulty-matrix.xlsx" },
-      { title: "关卡设计备忘辅助书", file: "docs/psh-level-notes.xmind" }
+      { title: "战棋版-关卡编辑器", file: "docs/psh-level-editor.xlsx", saveName: "战棋版-关卡编辑器.xlsx" },
+      { title: "PSH关卡难度二维表", file: "docs/psh-difficulty-matrix.xlsx", saveName: "PSH关卡难度二维表.xlsx" },
+      { title: "PSH关卡设计备忘辅助书", file: "docs/psh-level-notes.xmind", saveName: "PSH关卡设计备忘辅助书.xmind" }
     ]
   },
   {
