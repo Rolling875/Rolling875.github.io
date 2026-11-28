@@ -110,8 +110,8 @@ const PROJECTS = [
       { title: "支线剧情任务 · 家庭作坊", file: "GST（2023-2026）/GST支线剧情任务-家庭作坊.mp4", size: "1.69 GB" }
     ],
     attachments: [
-      { title: "大世界-郊区-大湿地TheSwamp", file: "docs/gstm-swamp-worldmap.xlsx", saveName: "大世界-郊区-大湿地TheSwamp.xlsx", size: "196 MB" },
-      { title: "大世界战场PVP玩法-断点都市", file: "docs/gstm-pvp-battlefield.xlsx", saveName: "大世界战场PVP玩法-断点都市.xlsx", size: "31 MB" }
+      { title: "大世界-郊区-大湿地TheSwamp", file: "大世界-郊区-大湿地TheSwamp.xlsx", saveName: "大世界-郊区-大湿地TheSwamp.xlsx", size: "196 MB" },
+      { title: "大世界战场PVP玩法-断点都市", file: "大世界战场PVP玩法-断点都市.xlsx", saveName: "大世界战场PVP玩法-断点都市.xlsx", size: "31 MB" }
     ]
   },
   {
@@ -142,9 +142,9 @@ const PROJECTS = [
       { title: "剧情关 · 沙漠", file: "PSH（2021-2023）/PSH-剧情关-沙漠.wmv", size: "0.95 GB" }
     ],
     attachments: [
-      { title: "战棋版-关卡编辑器", file: "docs/psh-level-editor.xlsx", saveName: "战棋版-关卡编辑器.xlsx", size: "225 KB" },
-      { title: "PSH关卡难度二维表", file: "docs/psh-difficulty-matrix.xlsx", saveName: "PSH关卡难度二维表.xlsx", size: "13 KB" },
-      { title: "PSH关卡设计备忘辅助书", file: "docs/psh-level-notes.xmind", saveName: "PSH关卡设计备忘辅助书.xmind", size: "229 KB" }
+      { title: "战棋版-关卡编辑器", file: "战棋版-关卡编辑器.xlsx", saveName: "战棋版-关卡编辑器.xlsx", size: "225 KB" },
+      { title: "PSH关卡难度二维表", file: "PSH关卡难度二维表.xlsx", saveName: "PSH关卡难度二维表.xlsx", size: "13 KB" },
+      { title: "PSH关卡设计备忘辅助书", file: "PSH关卡设计备忘辅助书.xmind", saveName: "PSH关卡设计备忘辅助书.xmind", size: "229 KB" }
     ]
   },
   {
