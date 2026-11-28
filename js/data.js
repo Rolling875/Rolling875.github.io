@@ -166,6 +166,9 @@ const PROJECTS = [
     ],
     screenshots: [],
     videos: [],
+    downloads: [
+      { title: "飞船探索副本 Demo", file: "灵笼-飞船探索副本Demo.mp4", size: "1.11 GB" }
+    ],
     clips: [],
     attachments: []
   },
@@ -222,7 +225,9 @@ const PROJECTS = [
     screenshots: [],
     videos: [],
     clips: [],
-    attachments: []
+    attachments: [
+      { title: "罪恶之域BOSS模板分析", file: "罪恶之域BOSS模板分析.xlsx", saveName: "罪恶之域BOSS模板分析.xlsx", size: "11 MB" }
+    ]
   },
   {
     id: "lingyu2",
