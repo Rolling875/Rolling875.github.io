@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes">
+<title>林雨熙 // NIKKE STYLE RESUME</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+:root{
+  --bg:#0a0e1a; --bg2:#121a2e; --bg3:#1a2440;
+  --pink:#ff5c9e; --pink-d:#e63d80; --blue:#5aa9ff; --gold:#f9d77e;
+  --txt:#eef2ff; --sub:#96a8cc; --line:rgba(122,158,230,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:210mm;}
+body{background:radial-gradient(ellipse at 10% 6%,rgba(255,92,158,.13),transparent 44%),radial-gradient(ellipse at 90% 80%,rgba(90,169,255,.10),transparent 46%),linear-gradient(160deg,#0c1120,#080b16);background-attachment:fixed;font-family:"Microsoft YaHei","PingFang SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.mono{font-family:Consolas,"Courier New",monospace;}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;margin:0 auto 8mm;
+  background:radial-gradient(ellipse at 10% 6%,rgba(255,92,158,.13),transparent 44%),
+             radial-gradient(ellipse at 90% 80%,rgba(90,169,255,.10),transparent 46%),
+             linear-gradient(160deg,#0c1120,#080b16);}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(140,170,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,235,.045) 1px,transparent 1px);
+  background-size:8mm 8mm;}
+@media print{html,body{background:#fff;} .page{margin:0;page-break-after:always;} .page:last-child{page-break-after:auto;}}
+
+/* ===== 顶栏 / 页签 ===== */
+.topbar{position:relative;height:17mm;background:linear-gradient(90deg,#0d1220,#151e34);color:var(--txt);
+  display:flex;align-items:center;justify-content:space-between;padding:0 6mm;z-index:5;border-bottom:1px solid rgba(255,92,158,.55);}
+.topbar::after{content:"";position:absolute;left:6mm;bottom:-1px;width:26mm;height:1px;background:var(--pink);box-shadow:0 0 3mm var(--pink);}
+.topbar::before{content:"";position:absolute;left:34mm;bottom:-1px;width:14mm;height:1px;background:var(--blue);box-shadow:0 0 3mm var(--blue);z-index:1;}
+.brand{font-size:12pt;font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:2.5mm;white-space:nowrap;}
+.brand .pad{width:13mm;height:11mm;object-fit:contain;display:block;}
+.tabs{display:flex;gap:2.5mm;align-items:center;}
+.tab{position:relative;min-width:40mm;text-align:center;font-size:12pt;font-weight:700;letter-spacing:.1em;line-height:1;
+  padding:3.8mm 5mm;background:#1b243c;color:var(--sub);border:1px solid var(--line);border-radius:1mm;}
+.tab .num{font-family:Consolas,monospace;font-size:9pt;opacity:.75;margin-right:2.5mm;}
+.tab.on{background:linear-gradient(135deg,var(--pink),#ff86bd);color:#1a0a16;font-weight:900;border-color:var(--pink);
+  box-shadow:0 0 5mm rgba(255,92,158,.5),inset 0 0 0 1px rgba(90,169,255,.85),inset -2.5mm 0 0 rgba(90,169,255,.28);}
+.tab.on .num{opacity:.85;}
+.tab.on::before{content:"";position:absolute;left:2.6mm;top:50%;width:1.5mm;height:1.5mm;background:#1a0a16;transform:translateY(-50%) rotate(45deg);}
+
+/* ===== 通用 ===== */
+.inner{position:relative;padding:0 9mm;height:calc(100% - 27mm);}
+.sec-no{background:var(--pink);color:#160a14;font-size:7pt;padding:1.2mm 2mm;font-weight:900;box-shadow:inset -1.6mm 0 0 var(--blue);}
+.sec-title{font-size:11.5pt;font-weight:900;letter-spacing:.08em;color:var(--txt);}
+.sec-en{font-size:6.5pt;letter-spacing:.16em;color:var(--sub);}
+.sec-head{display:flex;align-items:center;gap:2.5mm;margin-bottom:2.6mm;}
+.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--pink),var(--line),transparent);}
+.panel{background:rgba(18,26,46,.9);color:var(--txt);padding:3mm 4mm;border:1px solid var(--line);position:relative;
+  clip-path:polygon(0 0,calc(100% - 5mm) 0,100% 5mm,100% 100%,0 100%);}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:1.6mm;margin-bottom:2mm;}
+.panel-h b{font-size:12pt;letter-spacing:.08em;color:#fff;}
+.panel-h span{font-size:6pt;letter-spacing:.16em;color:var(--sub);}
+.foot{position:absolute;left:0;right:0;bottom:0;height:10mm;background:linear-gradient(90deg,#0d1220,#151e34);color:var(--sub);
+  display:flex;align-items:center;justify-content:space-between;padding:0 8mm;z-index:5;border-top:1px solid var(--line);}
+.foot .mono{font-size:6.5pt;letter-spacing:.15em;display:flex;align-items:center;gap:2.5mm;}
+.foot .dot{width:1.6mm;height:1.6mm;background:var(--pink);transform:rotate(45deg);box-shadow:0 0 2mm var(--pink),-2.6mm 0 0 rgba(90,169,255,.9);}
+.foot .right{color:var(--pink);}
+.barcode{height:5mm;width:32mm;opacity:.78;}
+.barcode svg{display:block;width:100%;height:100%;}
+
+/* ===== 角色页 · 角色卡名牌 ===== */
+.hero{position:relative;height:40mm;margin-top:4mm;display:flex;align-items:stretch;
+  background:linear-gradient(100deg,rgba(28,38,68,.96),rgba(12,17,32,.94));border:1px solid var(--line);
+  clip-path:polygon(0 0,100% 0,calc(100% - 8mm) 100%,0 100%);}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2mm;background:linear-gradient(180deg,var(--pink),var(--blue));z-index:2;}
+.hero-badge{width:22mm;flex-shrink:0;background:linear-gradient(160deg,var(--pink),var(--pink-d));color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.hero-badge::after{content:"";position:absolute;right:-4mm;bottom:-4mm;width:11mm;height:11mm;border:1px solid rgba(90,169,255,.85);transform:rotate(45deg);}
+.hero-badge::before{content:"";position:absolute;right:0;top:0;width:6mm;height:6mm;background:rgba(90,169,255,.8);clip-path:polygon(100% 0,100% 100%,0 0);z-index:1;}
+.hero-badge .num{font-size:33pt;font-weight:900;line-height:1;text-shadow:0 0 6mm rgba(255,255,255,.4);}
+.hero-badge .tag{font-size:6pt;letter-spacing:.14em;font-weight:700;margin-top:1.5mm;}
+.hero-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 6mm;}
+.hero-kicker{font-family:Consolas,monospace;font-size:7pt;letter-spacing:.2em;color:var(--pink);margin-bottom:1.5mm;}
+.hero-name{font-size:39pt;font-weight:900;letter-spacing:.1em;line-height:1;color:#fff;}
+.hero-sub{display:flex;align-items:center;gap:3mm;margin-top:2.6mm;}
+.hero-role{background:var(--pink);color:#160a14;font-size:15pt;font-weight:900;letter-spacing:.1em;padding:1.1mm 4mm;box-shadow:1.2mm 1.2mm 0 var(--blue);}
+.hero-role-en{font-family:Consolas,monospace;font-size:8pt;letter-spacing:.16em;color:var(--blue);}
+.hero-right{width:52mm;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0 4mm 0 3mm;border-left:1px solid var(--line);}
+.hero-right .dissolve{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;opacity:.96;}
+
+/* 照片 + 个人简历 */
+.main{display:flex;gap:4mm;height:52mm;margin-top:4mm;}
+.photo{width:40mm;height:52mm;background:var(--bg2);position:relative;overflow:hidden;border:1px solid var(--pink);flex-shrink:0;box-shadow:1.2mm 1.2mm 0 rgba(90,169,255,.7);}
+.photo img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block;}
+.photo::before{content:"";position:absolute;left:2mm;top:2mm;width:4mm;height:4mm;border-left:1.5px solid var(--pink);border-top:1.5px solid var(--pink);z-index:2;}
+.photo::after{content:"";position:absolute;right:2mm;bottom:2mm;width:4mm;height:4mm;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);z-index:2;}
+.photo-tag{position:absolute;left:2.5mm;top:2mm;color:var(--pink);font-size:6.2pt;letter-spacing:.12em;z-index:2;}
+.photo-foot{position:absolute;left:2.5mm;bottom:1.8mm;color:var(--sub);font-size:5.8pt;letter-spacing:.1em;z-index:2;}
+.dossier{flex:1;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;}
+.d-item{border-bottom:1px solid var(--line);padding-bottom:.9mm;}
+.d-key{font-size:6.8pt;letter-spacing:.12em;color:var(--sub);}
+.d-val{font-size:11.4pt;font-weight:700;margin-top:.4mm;color:#fff;word-break:break-all;line-height:1.1;}
+
+/* 技能：一排四个 */
+.skills{margin-top:5mm;}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;}
+.scard{border:1px solid var(--line);background:rgba(26,36,64,.65);display:flex;align-items:center;gap:2.5mm;padding:2.2mm 2.5mm;position:relative;}
+.scard::before{content:"";position:absolute;left:-1px;top:-1px;width:2.5mm;height:2.5mm;border-left:2px solid var(--pink);border-top:2px solid var(--pink);}
+.scard::after{content:"";position:absolute;right:-1px;bottom:-1px;width:2.5mm;height:2.5mm;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);}
+.scard img,.scard svg{width:11mm;height:11mm;object-fit:contain;flex-shrink:0;display:block;}
+.scard b{display:block;font-size:10.5pt;line-height:1.1;color:#fff;}
+.scard .mono{display:block;font-size:5.6pt;letter-spacing:.06em;color:var(--sub);margin-top:.5mm;}
+
+.adv{margin-top:5mm;}
+.adv p{font-size:11pt;line-height:1.6;margin-bottom:2mm;padding-left:8.5mm;text-indent:-8.5mm;color:var(--txt);}
+.adv p b{font-weight:900;color:var(--pink);}
+.edu{margin-top:5mm;}
+.edu p{font-size:10.4pt;line-height:1.58;margin-bottom:1.2mm;color:var(--txt);}
+
+/* ===== 过往页 ===== */
+.p-title{margin-top:2mm;display:flex;justify-content:space-between;align-items:flex-end;}
+.p-title h1{font-size:19pt;font-weight:900;letter-spacing:.08em;color:#fff;}
+.p-title .mono{font-size:7pt;letter-spacing:.16em;text-align:right;color:var(--pink);line-height:1.6;}
+.cols{display:block;margin-top:2mm;}
+.timeline{position:relative;padding-left:7mm;min-width:0;}
+.timeline::before{content:"";position:absolute;left:1.5mm;top:2mm;bottom:3mm;width:.9px;background:linear-gradient(180deg,var(--pink),var(--blue));}
+.job{position:relative;margin-bottom:3.2mm;}
+.job:last-child{margin-bottom:0;}
+.job::before{content:"";position:absolute;left:-5.85mm;top:1.4mm;width:2.6mm;height:2.6mm;background:var(--pink);border:1px solid var(--blue);transform:rotate(45deg);box-shadow:0 0 2mm rgba(255,92,158,.6),-1.6mm 1.6mm 0 -0.6mm var(--blue);}
+.job-h{display:flex;align-items:center;gap:4.5mm;border-bottom:1px solid var(--line);padding-bottom:.6mm;flex-wrap:wrap;}
+.jtime{display:inline-block;flex-shrink:0;width:40mm;text-align:center;background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff;font-size:9.6pt;font-weight:700;padding:.6mm 1mm;
+  clip-path:polygon(0 0,100% 0,calc(100% - 1.4mm) 100%,0 100%);white-space:nowrap;position:relative;}
+.jtime::after{content:"";position:absolute;left:0;bottom:0;width:26mm;height:1.5px;background:var(--blue);}
+.jnames{font-size:10.6pt;line-height:1.15;color:var(--txt);min-width:0;overflow-wrap:anywhere;}
+.jnames b{font-size:11.2pt;font-weight:900;color:#fff;}
+.job p{font-size:11pt;line-height:1.14;margin-top:.5mm;color:var(--txt);}
+
+/* ===== 手机端自适应：整页等比缩放，锁住版式比例 =====
+   用 transform:scale（所有移动浏览器/微信内置浏览器都支持），
+   不用 zoom（iOS Safari/微信 WKWebView 不支持，会导致只显示左边一小部分）。
+   transform 只改绘制不改布局盒，故用 #fit-stage 显式撑出缩放后的高度。 */
+@media screen {
+  #fit-wrap { width:210mm; margin:0 auto; transform-origin:top left; }
+  html.mobile-fit, body.mobile-fit { width:100% !important; overflow-x:hidden; }
+  body.mobile-fit { background:linear-gradient(160deg,#0c1120,#080b16); }
+  html.mobile-fit #fit-wrap { margin:0; }
+  html.mobile-fit #fit-stage { width:100%; }
+}
+@media print {
+  #fit-stage { width:auto !important; height:auto !important; }
+  #fit-wrap { transform:none !important; width:auto !important; margin:0 !important; }
+}
+</style>
+
+<!-- MOTION-START -->
+<style id="fx-style">
+/* ===== MOTION: 氛围循环 + 交互反馈（仅屏幕，打印关闭） ===== */
+@media screen {
+  /* 扫描线缓慢下移 */
+  .fx-scan{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.35;
+    background:linear-gradient(180deg,transparent 0%,rgba(90,169,255,.35) 48%,rgba(90,169,255,.35) 52%,transparent 100%);
+    background-size:100% 22mm;background-repeat:no-repeat;
+    animation:fxScan 9s linear infinite;}
+  @keyframes fxScan{0%{background-position:0 -22mm}100%{background-position:0 297mm}}
+
+  /* 大标题霓虹呼吸 */
+  .hero-name{animation:fxBreathe 4.5s ease-in-out infinite;}
+  @keyframes fxBreathe{0%,100%{filter:none}50%{filter:drop-shadow(rgba(255,92,158,.9) 0 3mm)}}
+
+  /* 选中页签发光脉动 */
+  .tab.on{animation:fxTabGlow 3.2s ease-in-out infinite;}
+  @keyframes fxTabGlow{0%,100%{filter:none}50%{filter:brightness(1.08)}}
+
+  /* 像素消散装饰：轻微闪动 */
+  .hero-right img,.hero-right .dissolve{animation:fxFlicker 5s steps(1) infinite;}
+  @keyframes fxFlicker{0%,96%,100%{opacity:.96}97%{opacity:.55}98%{opacity:.8}}
+
+  /* 技能卡 hover：上浮 + 发光 */
+  .scard{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;}
+  .scard:hover{transform:translateY(-1.2mm);filter:brightness(1.15);
+    box-shadow:0 0 5mm rgba(90,169,255,.6);z-index:4;}
+
+  /* 页签 hover：未选中的也能亮一下 */
+  .tab{cursor:pointer;transition:filter .2s ease,transform .2s ease;}
+  .tab:hover{filter:brightness(1.25);}
+  .tab:not(.on):hover{transform:translateY(-.6mm);}
+
+  /* 章节标题编号脉动 */
+  .sec-no{animation:fxNoPulse 3.8s ease-in-out infinite;}
+  @keyframes fxNoPulse{0%,100%{filter:none}50%{filter:brightness(1.25)}}
+
+  /* 时间标签 hover 微移 */
+  .jtime{transition:transform .2s ease,filter .2s ease;}
+  .jtime:hover{transform:translateX(1mm);filter:brightness(1.18);}
+
+  /* 页脚菱形/圆点旋转 */
+  .foot .sq,.foot .dot{animation:fxSpin 6s linear infinite;}
+  @keyframes fxSpin{to{transform:rotate(405deg)}}
+
+  /* ===== 照片动效 ===== */
+  /* 数据扫描光带：缓慢下移；非 static 时由 JS 注入 .photo-scan */
+  .photo-scan{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45;
+    background:linear-gradient(180deg,transparent 0%,rgba(255,92,158,.22) 45%,rgba(255,92,158,.22)2 55%,transparent 100%);
+    background-size:100% 20%;background-repeat:no-repeat;
+    animation:photoSweep 7.5s cubic-bezier(.45,.05,.55,.95) infinite;}
+  @keyframes photoSweep{0%{background-position:0 -45%}100%{background-position:0 145%}}
+
+  /* 悬停照片：轻微放大提亮 */
+  .photo img{transition:transform .45s ease,filter .45s ease;}
+  .photo:hover img{transform:scale(1.06);filter:brightness(1.12) contrast(1.04);}
+
+  /* 照片角标缓慢明灭 */
+  .photo-tag{animation:photoMark 4.2s ease-in-out infinite;}
+  @keyframes photoMark{0%,100%{opacity:1}50%{opacity:.45}}
+
+  /* 第一页底部四幕像素短剧 */
+  .story-strip{position:absolute;left:9mm;right:9mm;bottom:4mm;height:17mm;z-index:2;
+    border:1px solid rgba(255,92,158,.8);background:rgba(8,12,24,.95);overflow:hidden;}
+  .story-strip canvas{display:block;image-rendering:pixelated;}
+}
+/* 打印：彻底关闭所有动效，隐藏扫描线与短剧 */
+@media print {
+  .fx-scan,.photo-scan,.story-strip{display:none !important;}
+  *{animation:none !important;transition:none !important;filter:none !important;transform:none !important;}
+}
+</style>
+<!-- MOTION-END -->
+<style id="resume-decoration-update">
+/* Self-contained decoration and motion; original text unchanged. */
+.brand .pad-x{display:block;width:4.5mm;height:4.5mm;flex-shrink:0;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,92,158,.45));}
+.hero-right .pixel-matrix{display:block;width:100%;height:auto;max-height:100%;overflow:hidden;animation:none;opacity:1;}
+.pixel-matrix .matrix-cell{transform-box:fill-box;transform-origin:center;}
+.photo img{image-rendering:auto;}
+.photo .portrait-interference{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;}
+@media screen{
+  .pixel-matrix .matrix-cell{animation:matrixScatterGather 7.6s cubic-bezier(.45,0,.25,1) infinite;}
+  @keyframes matrixScatterGather{0%,20%,88%,100%{transform:translate(0,0);opacity:1;}44%,56%{transform:translate(var(--scatter-x),var(--scatter-y));opacity:.58;}}
+  .photo img{animation:portraitResolve 8.4s linear infinite;}
+  @keyframes portraitResolve{0%,3%{filter:blur(1.5px) contrast(1.3);}5%{filter:blur(.4px) contrast(1.45);}7%{filter:blur(1px) brightness(1.1);}12%,100%{filter:none;}}
+  .photo .portrait-interference{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(90,169,255,.6) 5px 6px,transparent 6px 11px),linear-gradient(0deg,transparent 18%,rgba(255,92,158,.6) 18% 21%,transparent 21% 49%,rgba(90,169,255,.5) 49% 51%,transparent 51% 78%,rgba(255,92,158,.4) 78% 80%,transparent 80%);animation:portraitNoise 8.4s steps(1,end) infinite;}
+  @keyframes portraitNoise{0%{opacity:.75;transform:translateX(-3px);}2%{opacity:.3;transform:translate(4px,5px);}4%{opacity:.85;transform:translate(-2px,-7px);}6%{opacity:.4;transform:translate(3px,11px);}8%{opacity:.65;transform:translate(-3px,-3px);}10%{opacity:.2;transform:translate(0,7px);}13%,100%{opacity:0;transform:none;}}
+  .photo .photo-scan{animation:portraitScanResolve 8.4s ease-out infinite;background:linear-gradient(180deg,transparent,rgba(90,169,255,.35),rgba(255,92,158,.5),transparent);background-size:100% 22%;background-repeat:no-repeat;}
+  @keyframes portraitScanResolve{0%{background-position:0 -30%;opacity:.6;}13%{background-position:0 130%;opacity:.4;}16%,100%{background-position:0 130%;opacity:0;}}
+}
+@media (prefers-reduced-motion:reduce){.pixel-matrix .matrix-cell,.photo img{animation:none !important;}.portrait-interference,.photo-scan{display:none !important;}}
+html.resume-static .pixel-matrix .matrix-cell,html.resume-static .photo img{animation:none !important;}
+html.resume-static .portrait-interference,html.resume-static .photo-scan{display:none !important;}
+@media print{.portrait-interference{display:none !important;}.pixel-matrix .matrix-cell{transform:none !important;opacity:1 !important;}}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : 角色 ============ -->
+<div id="fit-stage">
+<div id="fit-wrap">
+<section class="page" id="p1">
+  <div class="topbar">
+    <div class="brand"><img class="pad" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAFeElEQVR4nO3de2wURRwH8N+21t34phIqlqARrCiQYi0oBE0Ar6mJjwBCojQGiI3sanzGR+QP8Q8VjCSKsecfWGhSMZpifCQmyENFUUJsEEQLpjEGKkoq+KLx+APG7J2Wu+P2bvY1M7v7/fzd2+7Od2Z29rdzLREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAgmlhHfiaCTq76kqii2s1GnEh0YvHOsL6VZH0RK1Fv/9JdPQYo/0/EPUdOBFKFoEetKlRZ72T00EeMnGm7DFpz7fBhR3IgaZM1tnuRgQbpIlfm/T9fv9B+z4Aa+tkfo8BzrTupb4yqvLzYYQbPr9t7DlghCuOn7b2FDDCFc9rm7sOGOHK46XtXQWMcOVzmwF3wKlZBlbLimhu4s+CewmO0RvNx6ezeH7oqUcMRoOk/MUlqRMuXmSw9W9mtEACfmEQdWSeTrakzWCdJKat1mkdtJ6W+r8H33MX7r35mveZjjPIuu6M5rfy5AbPuqhiwF3VGL35er+pXB++82+TRPi4viPcUmXSaJyjc+P74bz686JswLNvwvSsuhnX68xzwFvHYnr26t4qi0RIzSo/WWCKDsnaU2IGx4qBjngFvLxOzMiIC67nYJH8PGbwfJb5KIbYn+X5Hbe0lL8viuQ4gufeps5JquS+JeXbpflanX00Suz2pXJZOfZGWWW/sAsFLKDrmtlv0o6dhY9DMkulTu2m3BQtU9Nek3bvPR2a/Zjo9CTxxfg00XjiCvTujEVv9RTWjZ982GArfwt/IRa5RVYYbj5kZUdAfri2bdtzpcfHR3hf2NmfLw7XturljDapN/yKV+IDXl5n0dbPyr+VeenVym9tvNxuvus7oc05GO5TQckTmHe7zjZekFY2kOdXl25wL/dAzcU9383xF5+yqGsDX8cI4t49/y+T3v3gzBJpyRGsari2545Eo7rWxRluUFUvp8wSPUXfb4h561PJrt7wFt+JDvi1jBoz1dgx4R070QGH6cYZ/IWixkmauIDn35GsCtbM6XzX++gD7tpl+xVp4euKUtmdEXDP+WpMW6J8Pq7y9U6fprPVf7hvF55OEWT1q1R2mKIp18j2hjmnAL5s8Nbp7U7hFKD9ol5EaROlyv/YuyE723KlR7u0uMEoP20+U2/Rjp2ULZJMbdLZDVOJ1gyV7gj/B9lebVHtRUSrjop71NOSvLfYq3LFEdntV3xuBVP0grnJWmB5UanyJXLbbCnFGRYE/M65yVpguZUa4Ks4yQy5OEMsslzY8qm3lw4yIeCY7x1DwDE3HPDCeVhgxeWtV36WwwG/fQ4WWJUsWsj3TY8JDXIHS36WmKJd6D6bb1T2TVNnsChdyZL9TOnWxKt1tu86dcJVOmBRX8EMiuwKlpPsFN2aUm+BpdJXMKOoZU4u02zA9aPVasuoTc0qnvPoutzpZAM2FBrAK8aoUSCI+rnX1LDTAf+jUAXu2ZUKnUyEz31oKG8EHxogJbT+Gq2FlcrX8NPBvBG8+RM1et6mLdFfWG1S5Bq+2pU7D2UKHaotUuJyLcMBL6uRN7XYW1nipl3iNeXXEJT4fqtKPT5IKrRnwRTdXi1+FMc1XFnX1vJz4cxREPDaLrELhDiHK+saixfMVbJOKAnhqtCmVTJOKEnhym5TTeQioeWwRZu3qfHMLcutrTr7cGRwrxQt3aT0G863ViHfQH/oPJPWvK5GAUAVTz9mML/benhmBVeN/uAynb1ynL/3LThuUs97CLbSNiDenSJu/zSETfPzjygvv4yoYZxGJ08SHRkkOvxLNPcOqyQ1W2eXXqLRqJFEjBEd6GfU/2N4/50UAAAAAAAAAAAAAAAAAAAAAAAAiNu/8JXanrMu+rMAAAAASUVORK5CYII=" alt="gamepad">LevelDesigner</div>
+    <div class="tabs">
+      <div class="tab on"><span class="num">01</span>角色</div>
+      <div class="tab"><span class="num">02</span>过往</div>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="hero">
+      <div class="hero-badge"><div class="num">01</div><div class="tag">CHARACTER</div></div>
+      <div class="hero-left">
+        <div class="hero-kicker">CHARACTER PROFILE // 角色档案</div>
+        <div class="hero-name">林雨熙</div>
+        <div class="hero-sub"><span class="hero-role">关卡策划</span><span class="hero-role-en">LEVEL DESIGNER</span></div>
+      </div>
+      <div class="hero-right">
+        <img class="dissolve" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgNjIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj4NCjxyZWN0IHg9IjM2LjEiIHk9IjE2MC45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSI2OS4xIiB5PSIxNjAuOSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMTAyLjIiIHk9IjE2MC45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIxMzUuMiIgeT0iMTYwLjkiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjE2OC4yIiB5PSIxNjAuOSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMjAxLjMiIHk9IjE2MC45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjU2Ii8+DQo8cmVjdCB4PSIyMzQuMyIgeT0iMTk5LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuODciLz4NCjxyZWN0IHg9IjM2LjEiIHk9IjE5OS42IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSI2OS4xIiB5PSIxOTkuNiIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMTAyLjIiIHk9IjE5OS42IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSIxMzUuMiIgeT0iMTk5LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNzgiLz4NCjxyZWN0IHg9IjE2OC4yIiB5PSIxOTkuNiIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMjAxLjMiIHk9IjIzOC40IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjYxIi8+DQo8cmVjdCB4PSIyNjcuNCIgeT0iMTk5LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNjNDZmZDAiIG9wYWNpdHk9IjAuNDYiLz4NCjxyZWN0IHg9IjM2LjEiIHk9IjIzOC40IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSI2OS4xIiB5PSIyMzguNCIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMTAyLjIiIHk9IjIzOC40IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIxMzUuMiIgeT0iMjM4LjQiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjE2OC4yIiB5PSIyMzguNCIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMjAxLjMiIHk9IjI3Ny4xIiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjg3Ii8+DQo8cmVjdCB4PSIyMzQuMyIgeT0iMjM4LjQiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNTYiLz4NCjxyZWN0IHg9IjM2LjEiIHk9IjI3Ny4xIiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSI2OS4xIiB5PSIyNzcuMSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMTAyLjIiIHk9IjI3Ny4xIiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSIxMzUuMiIgeT0iMjc3LjEiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNzgiLz4NCjxyZWN0IHg9IjE2OC4yIiB5PSIyNzcuMSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMzYuMSIgeT0iMzE1LjkiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNzgiLz4NCjxyZWN0IHg9IjY5LjEiIHk9IjMxNS45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSIxMDIuMiIgeT0iMzE1LjkiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNzgiLz4NCjxyZWN0IHg9IjEzNS4yIiB5PSIzMTUuOSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMTY4LjIiIHk9IjMxNS45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIyMzQuMyIgeT0iMjc3LjEiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNTciLz4NCjxyZWN0IHg9IjI2Ny40IiB5PSIzMTUuOSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2M0NmZkMCIgb3BhY2l0eT0iMC41NCIvPg0KPHJlY3QgeD0iMzYuMSIgeT0iMzU0LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjY5LjEiIHk9IjM1NC42IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIxMDIuMiIgeT0iMzU0LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjEzNS4yIiB5PSIzNTQuNiIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMTY4LjIiIHk9IjM1NC42IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIxLjAwIi8+DQo8cmVjdCB4PSIyMDEuMyIgeT0iMzU0LjYiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNjUiLz4NCjxyZWN0IHg9IjM2LjEiIHk9IjM5My40IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSI2OS4xIiB5PSIzOTMuNCIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMTAyLjIiIHk9IjM5My40IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIxMzUuMiIgeT0iMzkzLjQiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjE2OC4yIiB5PSIzOTMuNCIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43OCIvPg0KPHJlY3QgeD0iMjM0LjMiIHk9IjM1NC42IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc3Ii8+DQo8cmVjdCB4PSIzNi4xIiB5PSI0MzIuMSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iNjkuMSIgeT0iNDMyLjEiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNzgiLz4NCjxyZWN0IHg9IjEwMi4yIiB5PSI0MzIuMSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMS4wMCIvPg0KPHJlY3QgeD0iMTM1LjIiIHk9IjQzMi4xIiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjc4Ii8+DQo8cmVjdCB4PSIxNjguMiIgeT0iNDMyLjEiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjEuMDAiLz4NCjxyZWN0IHg9IjIwMS4zIiB5PSI0NzAuOSIgd2lkdGg9IjI3LjAiIGhlaWdodD0iMjcuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC43NiIvPg0KPHJlY3QgeD0iMjM0LjMiIHk9IjQ3MC45IiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjU4Ii8+DQo8cmVjdCB4PSIyNjcuNCIgeT0iNDcwLjkiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNjNDZmZDAiIG9wYWNpdHk9IjAuNjAiLz4NCjxyZWN0IHg9IjMwMC40IiB5PSI5OC4wIiB3aWR0aD0iMjcuMCIgaGVpZ2h0PSIyNy4wIiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjMxIi8+DQo8cmVjdCB4PSIzMDAuNCIgeT0iMjY4LjkiIHdpZHRoPSIyNy4wIiBoZWlnaHQ9IjI3LjAiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNTUiLz4NCjxyZWN0IHg9IjMzNC4xIiB5PSIzMTQuNiIgd2lkdGg9IjI1LjgiIGhlaWdodD0iMjUuOCIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4zOSIvPg0KPHJlY3QgeD0iMzY3LjciIHk9IjIzOS43IiB3aWR0aD0iMjQuNiIgaGVpZ2h0PSIyNC42IiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjQyIi8+DQo8cmVjdCB4PSIzNjcuNyIgeT0iNTA2LjciIHdpZHRoPSIyNC42IiBoZWlnaHQ9IjI0LjYiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNDMiLz4NCjxyZWN0IHg9IjM2Ny43IiB5PSIxOTMuOSIgd2lkdGg9IjI0LjYiIGhlaWdodD0iMjQuNiIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4zMyIvPg0KPHJlY3QgeD0iNDAxLjMiIHk9IjQ0My4yIiB3aWR0aD0iMjMuNCIgaGVpZ2h0PSIyMy40IiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjQzIi8+DQo8cmVjdCB4PSI0MDEuMyIgeT0iMzc2LjEiIHdpZHRoPSIyMy40IiBoZWlnaHQ9IjIzLjQiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuNDYiLz4NCjxyZWN0IHg9IjQzNS4wIiB5PSIxODAuNiIgd2lkdGg9IjIyLjIiIGhlaWdodD0iMjIuMiIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4xOSIvPg0KPHJlY3QgeD0iNDM1LjAiIHk9IjQ1Ni42IiB3aWR0aD0iMjIuMiIgaGVpZ2h0PSIyMi4yIiBmaWxsPSIjZmY1YzllIiBvcGFjaXR5PSIwLjE5Ii8+DQo8cmVjdCB4PSI0MzUuMCIgeT0iMjMyLjkiIHdpZHRoPSIyMi4yIiBoZWlnaHQ9IjIyLjIiIGZpbGw9IiNmZjVjOWUiIG9wYWNpdHk9IjAuMTkiLz4NCjxyZWN0IHg9IjQ2OC42IiB5PSIxMTEuOSIgd2lkdGg9IjIxLjAiIGhlaWdodD0iMjEuMCIgZmlsbD0iI2ZmNWM5ZSIgb3BhY2l0eT0iMC4zOCIvPg0KPHJlY3QgeD0iNTAyLjMiIHk9IjI4Mi42IiB3aWR0aD0iMTkuOCIgaGVpZ2h0PSIxOS44IiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjI2Ii8+DQo8cmVjdCB4PSI1MzUuOSIgeT0iMjIzLjAiIHdpZHRoPSIxOC42IiBoZWlnaHQ9IjE4LjYiIGZpbGw9IiM1YWE5ZmYiIG9wYWNpdHk9IjAuMjIiLz4NCjxyZWN0IHg9IjU2OS41IiB5PSIxNDEuOSIgd2lkdGg9IjE3LjQiIGhlaWdodD0iMTcuNCIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4xOSIvPg0KPHJlY3QgeD0iNTY5LjUiIHk9IjUwNy40IiB3aWR0aD0iMTcuNCIgaGVpZ2h0PSIxNy40IiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjE1Ii8+DQo8cmVjdCB4PSI2MDMuMiIgeT0iNDk2LjciIHdpZHRoPSIxNi4yIiBoZWlnaHQ9IjE2LjIiIGZpbGw9IiM1YWE5ZmYiIG9wYWNpdHk9IjAuMjEiLz4NCjxyZWN0IHg9IjYwMy4yIiB5PSIyNDEuNSIgd2lkdGg9IjE2LjIiIGhlaWdodD0iMTYuMiIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4xMiIvPg0KPHJlY3QgeD0iNjM2LjgiIHk9IjE4NS42IiB3aWR0aD0iMTUuMCIgaGVpZ2h0PSIxNS4wIiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjE1Ii8+DQo8cmVjdCB4PSI2MzYuOCIgeT0iMjgyLjQiIHdpZHRoPSIxNS4wIiBoZWlnaHQ9IjE1LjAiIGZpbGw9IiM1YWE5ZmYiIG9wYWNpdHk9IjAuMTEiLz4NCjxyZWN0IHg9IjczNy44IiB5PSIzNzIuOSIgd2lkdGg9IjExLjUiIGhlaWdodD0iMTEuNSIgZmlsbD0iIzVhYTlmZiIgb3BhY2l0eT0iMC4wNCIvPg0KPHJlY3QgeD0iNzM3LjgiIHk9IjQ2Ni4zIiB3aWR0aD0iMTEuNSIgaGVpZ2h0PSIxMS41IiBmaWxsPSIjNWFhOWZmIiBvcGFjaXR5PSIwLjA0Ii8+DQo8cmVjdCB4PSI3MzcuNCIgeT0iNDMyLjkiIHdpZHRoPSIxMi4yIiBoZWlnaHQ9IjEyLjIiIGZpbGw9IiNmOWQ3N2UiIG9wYWNpdHk9IjAuNDQiLz4NCjxyZWN0IHg9IjM3My45IiB5PSI0MTUuMyIgd2lkdGg9IjEyLjIiIGhlaWdodD0iMTIuMiIgZmlsbD0iI2Y5ZDc3ZSIgb3BhY2l0eT0iMC4zNiIvPg0KPHJlY3QgeD0iNDA3LjAiIHk9IjE1Mi45IiB3aWR0aD0iMTIuMiIgaGVpZ2h0PSIxMi4yIiBmaWxsPSIjZjlkNzdlIiBvcGFjaXR5PSIwLjQ2Ii8+DQo8cmVjdCB4PSI0MDcuMCIgeT0iODQuNiIgd2lkdGg9IjEyLjIiIGhlaWdodD0iMTIuMiIgZmlsbD0iI2Y5ZDc3ZSIgb3BhY2l0eT0iMC41NiIvPg0KPHJlY3QgeD0iNTcyLjIiIHk9IjM0Mi45IiB3aWR0aD0iMTIuMiIgaGVpZ2h0PSIxMi4yIiBmaWxsPSIjZjlkNzdlIiBvcGFjaXR5PSIwLjU1Ii8+DQo8L3N2Zz4NCg==" alt="像素消散装饰">
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="photo">
+        <img src="data:image/png;base64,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" alt="霓虹像素风头像">
+        <div class="photo-tag mono">■ PORTRAIT</div>
+        <div class="photo-foot mono">REF // LYX-001</div>
+      </div>
+      <div class="panel dossier">
+        <div class="panel-h"><b>个人简历 / DOSSIER</b><span>PERSONAL DATA</span></div>
+        <div class="dgrid">
+          <div class="d-item"><div class="d-key mono">姓名 / NAME</div><div class="d-val">林雨熙</div></div>
+          <div class="d-item"><div class="d-key mono">出生年月 / BIRTH</div><div class="d-val">1994.11</div></div>
+          <div class="d-item"><div class="d-key mono">性别 / GENDER</div><div class="d-val">男</div></div>
+          <div class="d-item"><div class="d-key mono">国籍 / NATION</div><div class="d-val">中国</div></div>
+          <div class="d-item"><div class="d-key mono">民族 / ETHNIC</div><div class="d-val">汉族</div></div>
+          <div class="d-item"><div class="d-key mono">学历 / DEGREE</div><div class="d-val">本科</div></div>
+          <div class="d-item"><div class="d-key mono">邮箱 / EMAIL</div><div class="d-val">linyuxiwangyi@163.com</div></div>
+          <div class="d-item"><div class="d-key mono">电话 / PHONE</div><div class="d-val">150****5899 / 173****5173</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="sec-head"><span class="sec-no mono">01</span><span class="sec-title">技能</span><span class="sec-en mono">SKILLS</span><span class="line"></span></div>
+      <div class="skill-grid">
+        <div class="scard">
+          <img src="data:image/png;base64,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" alt="Unreal Engine">
+          <div><b>UE</b><span class="mono">UNREAL ENGINE</span></div>
+        </div>
+        <div class="scard">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHUAAAAsCAYAAABbhfeDAAACI0lEQVR4nO1ay47DIAwMKMc98P9fyaH3rnKIlkXhYWMbTDxSL61rwMMY8ziOQcTP9zvqw0CLk5rQ9Lvw49yIf4Mgqb3qvO2MXFl4iPFFEibdWopeUKkUpJhqF1IqtcqwajcQKJU78KZcQaVKK8lUy0wqRYAxla6lZFq4ETJbBHL5NdThMIGHBP2NxMZszNJjAR0+YDp3/4dz7YQGMQoH/Wovb4Pz5A10+DACrsBBJ0tsHG1KIG+Pun3wiRK2oTdXuWHl9IvZX76RzDC5HkCn3xZZtk1RfvWWzkztyoyFIqo0ridVQn2kv9VsSxkgtyUplG5Vaif0Ca1x9YwZEheKwk+s+t0ZkWEyj6zLvub0/qB71vBN7Xd3xI6t0BXXrjX1Mpx1LrwKAsEhCma9xMBLqEu7MkPSd8lxYNvy3ARpJnNF1DLFHWt0odQiS7s6NZNr1e+xdjbB9G1LUuOG++UUrUJrS1J3Ixuq1nNmOqLYKpV8RKUEUuCcvb5IXKJrWE9HLs1ze79KtTq6D5b83wxA+nrWjDne5rZm5AhBELWHyROYMzN1XeWknemxe7It2Us+cwmIi/2e666RMUDeS/WOqZukJ0e9pPb41ZQKpQEVD9vlNjbFGLl/aMWvFKt/hdJBCCN0HvwKKpldeWtELV6gRZkaRiQPnLanGoY2vDQBRig/QIRRPOUw8AMVaC0nN2+Fm7GPMvBiOOiSR38GYbz5/vJYDL9TbKDJInjESQAAAABJRU5ErkJggg==" alt="Unity3D">
+          <div><b>Unity3D</b><span class="mono">UNITY3D</span></div>
+        </div>
+        <div class="scard">
+          <svg viewBox="0 0 60 60" fill="none" stroke="#ff5c9e" stroke-width="2.4"><rect x="7" y="9" width="46" height="42"/><path d="M7 21h46M7 33h46M7 45h46M21 9v42M39 9v42" stroke-width="1.5"/><rect x="22" y="22" width="16" height="10" fill="#ff5c9e"/></svg>
+          <div><b>关卡编辑工具</b><span class="mono">LEVEL EDITOR</span></div>
+        </div>
+        <div class="scard">
+          <svg viewBox="0 0 60 60" fill="none" stroke="#5aa9ff" stroke-width="2.4"><path d="M30 6c-10 0-17 7-17 16 0 6 3 10 7 14 2 2 3 4 3 7h14c0-3 1-5 3-7 4-4 7-8 7-14 0-9-7-16-17-16z"/><path d="M23 43h14M25 48h10"/><path d="M30 14v6M22 18l3 4M38 18l-3 4" stroke-width="1.8"/></svg>
+          <div><b>脑洞</b><span class="mono">IDEATION</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adv">
+      <div class="sec-head"><span class="sec-no mono">02</span><span class="sec-title">任职优势</span><span class="sec-en mono">ADVANTAGES</span><span class="line"></span></div>
+      <p><b>【1】</b>拥有从零研发到上线项目的开发和维护经验。</p>
+      <p><b>【2】</b>曾担任关卡组组长，可以合理的规划组内成员工作进度，并可以按照组员特点分配合理的工作。</p>
+      <p><b>【3】</b>学生时代游戏开发方向专业出身，具有一定的技术认知，对各种游戏引擎上手较快。可以从程序、美术、策划等多方面考虑问题。具备独立完成游戏 Demo 的能力。</p>
+      <p><b>【4】</b>游戏经验丰富，有27年的电子游戏龄，从小至今已经至少接触了数千款不同平台的游戏。</p>
+    </div>
+
+    <div class="edu">
+      <div class="sec-head"><span class="sec-no mono">03</span><span class="sec-title">教育背景</span><span class="sec-en mono">EDUCATION</span><span class="line"></span></div>
+      <p>毕业院校：吉林动画学院</p>
+      <p>学历：本科</p>
+      <p>专业：数字媒体技术（游戏开发方向）</p>
+      <p>时间：2013 年 9 月 — 2017 年 6 月</p>
+      <p>主要研究方向：学习和使用 Unity3D 引擎以及关于 Unity3D 引擎的编程语言，学习游戏制作流程，参与制作二维、三维游戏项目，对 AR、VR 方向也有一定的研究。在校期间于学校内三维游戏开发工作室担任程序、策划，并创立了独立游戏团队。</p>
+      <p>曾带领学生独立游戏团队制作多款独立游戏，其中两个项目参赛并分别获得“金翎奖”学生组三等奖、大创独立游戏设计省级二等奖。</p>
+    </div>
+  </div>
+  <div class="foot"><div class="mono"><span class="dot"></span>个人简历 // 关卡策划 // 林雨熙</div><div class="barcode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 20" preserveAspectRatio="none" fill="#5aa9ff"><rect x="0" y="0" width="1" height="20"/><rect x="2" y="0" width="1" height="20"/><rect x="5" y="0" width="1" height="20"/><rect x="9" y="0" width="1" height="20"/><rect x="11" y="0" width="1" height="20"/><rect x="14" y="0" width="1" height="20"/><rect x="18" y="0" width="1" height="20"/><rect x="20" y="0" width="1" height="20"/><rect x="23" y="0" width="1" height="20"/><rect x="27" y="0" width="1" height="20"/><rect x="29" y="0" width="1" height="20"/><rect x="32" y="0" width="1" height="20"/><rect x="36" y="0" width="1" height="20"/><rect x="38" y="0" width="1" height="20"/><rect x="41" y="0" width="1" height="20"/><rect x="45" y="0" width="1" height="20"/><rect x="47" y="0" width="1" height="20"/><rect x="50" y="0" width="1" height="20"/><rect x="54" y="0" width="1" height="20"/><rect x="56" y="0" width="1" height="20"/><rect x="59" y="0" width="1" height="20"/><rect x="63" y="0" width="1" height="20"/><rect x="65" y="0" width="1" height="20"/><rect x="68" y="0" width="1" height="20"/><rect x="72" y="0" width="1" height="20"/><rect x="74" y="0" width="1" height="20"/><rect x="77" y="0" width="1" height="20"/><rect x="81" y="0" width="1" height="20"/><rect x="83" y="0" width="1" height="20"/><rect x="86" y="0" width="1" height="20"/><rect x="90" y="0" width="1" height="20"/><rect x="92" y="0" width="1" height="20"/><rect x="95" y="0" width="1" height="20"/><rect x="99" y="0" width="1" height="20"/><rect x="101" y="0" width="1" height="20"/><rect x="104" y="0" width="1" height="20"/><rect x="108" y="0" width="1" height="20"/><rect x="110" y="0" width="1" height="20"/><rect x="113" y="0" width="1" height="20"/><rect x="117" y="0" width="1" height="20"/><rect x="119" y="0" width="1" height="20"/><rect x="122" y="0" width="1" height="20"/><rect x="126" y="0" width="1" height="20"/><rect x="128" y="0" width="1" height="20"/><rect x="131" y="0" width="1" height="20"/><rect x="135" y="0" width="1" height="20"/><rect x="137" y="0" width="1" height="20"/><rect x="140" y="0" width="1" height="20"/><rect x="144" y="0" width="1" height="20"/><rect x="146" y="0" width="1" height="20"/><rect x="149" y="0" width="1" height="20"/><rect x="153" y="0" width="1" height="20"/><rect x="155" y="0" width="1" height="20"/><rect x="158" y="0" width="1" height="20"/><rect x="162" y="0" width="1" height="20"/><rect x="164" y="0" width="1" height="20"/><rect x="167" y="0" width="1" height="20"/><rect x="171" y="0" width="1" height="20"/><rect x="173" y="0" width="1" height="20"/><rect x="176" y="0" width="1" height="20"/><rect x="180" y="0" width="1" height="20"/><rect x="182" y="0" width="1" height="20"/><rect x="185" y="0" width="1" height="20"/><rect x="189" y="0" width="1" height="20"/><rect x="191" y="0" width="1" height="20"/><rect x="194" y="0" width="1" height="20"/><rect x="198" y="0" width="1" height="20"/><rect x="200" y="0" width="1" height="20"/><rect x="203" y="0" width="1" height="20"/><rect x="207" y="0" width="1" height="20"/><rect x="209" y="0" width="1" height="20"/><rect x="212" y="0" width="1" height="20"/><rect x="216" y="0" width="1" height="20"/><rect x="218" y="0" width="1" height="20"/><rect x="221" y="0" width="1" height="20"/><rect x="225" y="0" width="1" height="20"/><rect x="227" y="0" width="1" height="20"/><rect x="230" y="0" width="1" height="20"/><rect x="234" y="0" width="1" height="20"/><rect x="236" y="0" width="1" height="20"/><rect x="239" y="0" width="1" height="20"/><rect x="243" y="0" width="1" height="20"/><rect x="245" y="0" width="1" height="20"/><rect x="248" y="0" width="1" height="20"/><rect x="252" y="0" width="1" height="20"/><rect x="254" y="0" width="1" height="20"/><rect x="257" y="0" width="1" height="20"/><rect x="261" y="0" width="1" height="20"/><rect x="263" y="0" width="1" height="20"/><rect x="266" y="0" width="1" height="20"/><rect x="270" y="0" width="1" height="20"/><rect x="272" y="0" width="1" height="20"/><rect x="275" y="0" width="1" height="20"/><rect x="279" y="0" width="1" height="20"/><rect x="281" y="0" width="1" height="20"/><rect x="284" y="0" width="1" height="20"/><rect x="288" y="0" width="1" height="20"/><rect x="290" y="0" width="1" height="20"/><rect x="293" y="0" width="1" height="20"/><rect x="297" y="0" width="1" height="20"/><rect x="299" y="0" width="1" height="20"/><rect x="302" y="0" width="1" height="20"/><rect x="306" y="0" width="1" height="20"/><rect x="308" y="0" width="1" height="20"/><rect x="311" y="0" width="1" height="20"/><rect x="315" y="0" width="1" height="20"/><rect x="317" y="0" width="1" height="20"/></svg></div><div class="mono right">PAGE 01 / 02</div></div>
+</section>
+
+<!-- ============ PAGE 2 : 过往 ============ -->
+<section class="page" id="p2">
+  <div class="topbar">
+    <div class="brand"><img class="pad" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAFeElEQVR4nO3de2wURRwH8N+21t34phIqlqARrCiQYi0oBE0Ar6mJjwBCojQGiI3sanzGR+QP8Q8VjCSKsecfWGhSMZpifCQmyENFUUJsEEQLpjEGKkoq+KLx+APG7J2Wu+P2bvY1M7v7/fzd2+7Od2Z29rdzLREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAgmlhHfiaCTq76kqii2s1GnEh0YvHOsL6VZH0RK1Fv/9JdPQYo/0/EPUdOBFKFoEetKlRZ72T00EeMnGm7DFpz7fBhR3IgaZM1tnuRgQbpIlfm/T9fv9B+z4Aa+tkfo8BzrTupb4yqvLzYYQbPr9t7DlghCuOn7b2FDDCFc9rm7sOGOHK46XtXQWMcOVzmwF3wKlZBlbLimhu4s+CewmO0RvNx6ezeH7oqUcMRoOk/MUlqRMuXmSw9W9mtEACfmEQdWSeTrakzWCdJKat1mkdtJ6W+r8H33MX7r35mveZjjPIuu6M5rfy5AbPuqhiwF3VGL35er+pXB++82+TRPi4viPcUmXSaJyjc+P74bz686JswLNvwvSsuhnX68xzwFvHYnr26t4qi0RIzSo/WWCKDsnaU2IGx4qBjngFvLxOzMiIC67nYJH8PGbwfJb5KIbYn+X5Hbe0lL8viuQ4gufeps5JquS+JeXbpflanX00Suz2pXJZOfZGWWW/sAsFLKDrmtlv0o6dhY9DMkulTu2m3BQtU9Nek3bvPR2a/Zjo9CTxxfg00XjiCvTujEVv9RTWjZ982GArfwt/IRa5RVYYbj5kZUdAfri2bdtzpcfHR3hf2NmfLw7XturljDapN/yKV+IDXl5n0dbPyr+VeenVym9tvNxuvus7oc05GO5TQckTmHe7zjZekFY2kOdXl25wL/dAzcU9383xF5+yqGsDX8cI4t49/y+T3v3gzBJpyRGsari2545Eo7rWxRluUFUvp8wSPUXfb4h561PJrt7wFt+JDvi1jBoz1dgx4R070QGH6cYZ/IWixkmauIDn35GsCtbM6XzX++gD7tpl+xVp4euKUtmdEXDP+WpMW6J8Pq7y9U6fprPVf7hvF55OEWT1q1R2mKIp18j2hjmnAL5s8Nbp7U7hFKD9ol5EaROlyv/YuyE723KlR7u0uMEoP20+U2/Rjp2ULZJMbdLZDVOJ1gyV7gj/B9lebVHtRUSrjop71NOSvLfYq3LFEdntV3xuBVP0grnJWmB5UanyJXLbbCnFGRYE/M65yVpguZUa4Ks4yQy5OEMsslzY8qm3lw4yIeCY7x1DwDE3HPDCeVhgxeWtV36WwwG/fQ4WWJUsWsj3TY8JDXIHS36WmKJd6D6bb1T2TVNnsChdyZL9TOnWxKt1tu86dcJVOmBRX8EMiuwKlpPsFN2aUm+BpdJXMKOoZU4u02zA9aPVasuoTc0qnvPoutzpZAM2FBrAK8aoUSCI+rnX1LDTAf+jUAXu2ZUKnUyEz31oKG8EHxogJbT+Gq2FlcrX8NPBvBG8+RM1et6mLdFfWG1S5Bq+2pU7D2UKHaotUuJyLcMBL6uRN7XYW1nipl3iNeXXEJT4fqtKPT5IKrRnwRTdXi1+FMc1XFnX1vJz4cxREPDaLrELhDiHK+saixfMVbJOKAnhqtCmVTJOKEnhym5TTeQioeWwRZu3qfHMLcutrTr7cGRwrxQt3aT0G863ViHfQH/oPJPWvK5GAUAVTz9mML/benhmBVeN/uAynb1ynL/3LThuUs97CLbSNiDenSJu/zSETfPzjygvv4yoYZxGJ08SHRkkOvxLNPcOqyQ1W2eXXqLRqJFEjBEd6GfU/2N4/50UAAAAAAAAAAAAAAAAAAAAAAAAiNu/8JXanrMu+rMAAAAASUVORK5CYII=" alt="gamepad">LevelDesigner</div>
+    <div class="tabs">
+      <div class="tab"><span class="num">01</span>角色</div>
+      <div class="tab on"><span class="num">02</span>过往</div>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="p-title">
+      <h1>工作及项目经验</h1>
+      <div class="mono">EXPERIENCE LOG<br>7 RECORDS</div>
+    </div>
+    <div class="cols">
+    <div class="timeline">
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2023.11 — 至今</span><div class="jnames"><b>卓越工坊</b> 《Gangstar Mirage City》（GSTM）</div></div>
+        <p>本项目是在卓越工坊GST项目组任职期间参与的由UE4引擎进行开发的类GTA开放世界手游项目。</p>
+        <p>我曾在项目中担任大地图二组组长，主要负责大地图郊区、山区部分的设计及跟进，大世界PVP及PVPVE玩法（世界事件、战场、据点）的设计及跟进，大世界静置车辆刷新规则设计及铺量，大世界部分路网的铺量及维护，大世界部分表演点的铺量，部分运营活动（世界杯、斋月）在大世界上的玩法设计和跟进，NPC战前行为树的需求收口及行为树制作。</p>
+        <p>项目前中期大地图二组成员的工作内容分配和审核。后续因项目组工作制度变动，工作方式不再为小组制，变为PO制后，不再负责组员的工作内容分配和审核，职责变更为模块设计、推进以及相关成员负责内容的验收。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2021.5 — 2023.11</span><div class="jnames"><b>畅游</b> 《PSH》</div></div>
+        <p>本项目是在畅游天龙工作室任职期间参与的自创IP科幻山海经为背景的世界探索+战棋手游。</p>
+        <p>我在项目中担任关卡负责人，参与立项选型，负责多种关卡战斗选型Demo的制作。</p>
+        <p>立项成功后主要负责战斗关卡底层搭建、关卡编辑工具的设计和跟进、怪物战斗 AI 底层的搭建、关卡内玩法机制的设计跟进及设计审核、关卡内容开放节奏规划、模板关卡的设计和制作，演示关卡的设计和跟进制作。</p>
+        <p>程序、美术及其他模块和关卡策划沟通工作流程的搭建。</p>
+        <p>关卡策划工作内容安排，进度管理。关卡策划组工作内容审核，修改方案提出。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2020.10 — 2021.5</span><div class="jnames"><b>畅游</b> 《灵笼》</div></div>
+        <p>本项目是在畅游天龙工作室任职期间参与的 IP 改 MMORPG 手游。</p>
+        <p>我在项目中担任关卡负责人，主要负责关卡底层的搭建、关卡编辑工具的设计和跟进、Demo关卡、演示关卡的设计和跟进制作、关卡机制的设计和跟进。</p>
+        <p>游戏内全部场景规划。美术和关卡策划沟通工作流程的搭建。副本设计案模板制定。</p>
+        <p>关卡策划工作内容安排，进度管理。关卡策划组工作内容审核。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2019.5 — 2020.10</span><div class="jnames"><b>完美世界</b> 《我的起源》</div></div>
+        <p>本项目是在完美世界乐逍遥工作室我的起源项目组任职期间参与研发的、腾讯发行的半开放世界沙盒 MMORPG 手游。</p>
+        <p>我在项目中担任关卡策划，负责部分大地图地形、生态、资源分布、解谜玩法等内容的设计与制作。负责各类 PVE 副本的设计与制作。节日活动、运营活动关卡玩法的设计与制作。</p>
+        <p>竞技场、公会战、跨服战中游戏所有 PVP 活动中关卡部分的设计与制作。</p>
+        <p>怪物 NPC 的 AI 行为树的设计与制作。</p>
+        <p>大世界公会据点模版的设计、制作和维护。至今还有可复用模块化关卡完美内部专利。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2018.6 — 2019.5</span><div class="jnames"><b>华清飞扬</b> 《时之痕 / 罪恶之域》</div></div>
+        <p>本项目是在华清飞扬MMORPG部任职期间参与的高自由度开放世界 MMOARPG 手游。</p>
+        <p>我在项目中担任关卡策划，主要负责PVE副本的设计与制作，PVE活动玩法关卡部分的设计与制作，怪物脚本，怪物战斗的设计与制作，BOSS模板设计，关卡流程和怪物AI使用的脚本接口的跟进更新维护。</p>
+        <p>部分大地图生态设计。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2017.7 – 2018.5</span><div class="jnames"><b>赛亚人</b> 《灵域 2》</div></div>
+        <p>本项目是在赛亚人任职期间，主要参与的项目。该项目是由灵域小说、动漫 IP 授权改编的国风玄幻 MMORPG 手游。</p>
+        <p>我在项目中担任 UI 策划、系统策划、关卡策划。负责整个项目的 UI、UE 设计与版本中 UE 内容制作，2D 资源管理。充值、留存活动的优化设计、制作与跟进。付费时装设计。</p>
+        <p>装备副本和挑战副本的设计与制作，BOSS 及小怪行为的设计与制作，过场动画的设计与制作。</p>
+        <p>同时支援另一个项目《封神奇谭》，支援其副本玩法流程制作和小怪制作。</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><span class="jtime mono">2016.12 – 2017.5</span><div class="jnames"><b>网易</b> 《天谕手游》</div></div>
+        <p>本项目是在网易杭州盘古工作室实习期间参与的，由端游 IP 开发的 3D 幻想 MMORPG 手游作品。</p>
+        <p>我在项目中担任客户端程序。我的主要任务是维护资源统计和资源监测工具，同时对该工具做更新和优化。</p>
+        <p>维护打包机正常运作，检测游戏性能消耗，协助改善游戏性能消耗等。</p>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot"><div class="mono"><span class="dot"></span>个人简历 // 关卡策划 // 林雨熙</div><div class="barcode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 20" preserveAspectRatio="none" fill="#5aa9ff"><rect x="0" y="0" width="1" height="20"/><rect x="2" y="0" width="1" height="20"/><rect x="5" y="0" width="1" height="20"/><rect x="9" y="0" width="1" height="20"/><rect x="11" y="0" width="1" height="20"/><rect x="14" y="0" width="1" height="20"/><rect x="18" y="0" width="1" height="20"/><rect x="20" y="0" width="1" height="20"/><rect x="23" y="0" width="1" height="20"/><rect x="27" y="0" width="1" height="20"/><rect x="29" y="0" width="1" height="20"/><rect x="32" y="0" width="1" height="20"/><rect x="36" y="0" width="1" height="20"/><rect x="38" y="0" width="1" height="20"/><rect x="41" y="0" width="1" height="20"/><rect x="45" y="0" width="1" height="20"/><rect x="47" y="0" width="1" height="20"/><rect x="50" y="0" width="1" height="20"/><rect x="54" y="0" width="1" height="20"/><rect x="56" y="0" width="1" height="20"/><rect x="59" y="0" width="1" height="20"/><rect x="63" y="0" width="1" height="20"/><rect x="65" y="0" width="1" height="20"/><rect x="68" y="0" width="1" height="20"/><rect x="72" y="0" width="1" height="20"/><rect x="74" y="0" width="1" height="20"/><rect x="77" y="0" width="1" height="20"/><rect x="81" y="0" width="1" height="20"/><rect x="83" y="0" width="1" height="20"/><rect x="86" y="0" width="1" height="20"/><rect x="90" y="0" width="1" height="20"/><rect x="92" y="0" width="1" height="20"/><rect x="95" y="0" width="1" height="20"/><rect x="99" y="0" width="1" height="20"/><rect x="101" y="0" width="1" height="20"/><rect x="104" y="0" width="1" height="20"/><rect x="108" y="0" width="1" height="20"/><rect x="110" y="0" width="1" height="20"/><rect x="113" y="0" width="1" height="20"/><rect x="117" y="0" width="1" height="20"/><rect x="119" y="0" width="1" height="20"/><rect x="122" y="0" width="1" height="20"/><rect x="126" y="0" width="1" height="20"/><rect x="128" y="0" width="1" height="20"/><rect x="131" y="0" width="1" height="20"/><rect x="135" y="0" width="1" height="20"/><rect x="137" y="0" width="1" height="20"/><rect x="140" y="0" width="1" height="20"/><rect x="144" y="0" width="1" height="20"/><rect x="146" y="0" width="1" height="20"/><rect x="149" y="0" width="1" height="20"/><rect x="153" y="0" width="1" height="20"/><rect x="155" y="0" width="1" height="20"/><rect x="158" y="0" width="1" height="20"/><rect x="162" y="0" width="1" height="20"/><rect x="164" y="0" width="1" height="20"/><rect x="167" y="0" width="1" height="20"/><rect x="171" y="0" width="1" height="20"/><rect x="173" y="0" width="1" height="20"/><rect x="176" y="0" width="1" height="20"/><rect x="180" y="0" width="1" height="20"/><rect x="182" y="0" width="1" height="20"/><rect x="185" y="0" width="1" height="20"/><rect x="189" y="0" width="1" height="20"/><rect x="191" y="0" width="1" height="20"/><rect x="194" y="0" width="1" height="20"/><rect x="198" y="0" width="1" height="20"/><rect x="200" y="0" width="1" height="20"/><rect x="203" y="0" width="1" height="20"/><rect x="207" y="0" width="1" height="20"/><rect x="209" y="0" width="1" height="20"/><rect x="212" y="0" width="1" height="20"/><rect x="216" y="0" width="1" height="20"/><rect x="218" y="0" width="1" height="20"/><rect x="221" y="0" width="1" height="20"/><rect x="225" y="0" width="1" height="20"/><rect x="227" y="0" width="1" height="20"/><rect x="230" y="0" width="1" height="20"/><rect x="234" y="0" width="1" height="20"/><rect x="236" y="0" width="1" height="20"/><rect x="239" y="0" width="1" height="20"/><rect x="243" y="0" width="1" height="20"/><rect x="245" y="0" width="1" height="20"/><rect x="248" y="0" width="1" height="20"/><rect x="252" y="0" width="1" height="20"/><rect x="254" y="0" width="1" height="20"/><rect x="257" y="0" width="1" height="20"/><rect x="261" y="0" width="1" height="20"/><rect x="263" y="0" width="1" height="20"/><rect x="266" y="0" width="1" height="20"/><rect x="270" y="0" width="1" height="20"/><rect x="272" y="0" width="1" height="20"/><rect x="275" y="0" width="1" height="20"/><rect x="279" y="0" width="1" height="20"/><rect x="281" y="0" width="1" height="20"/><rect x="284" y="0" width="1" height="20"/><rect x="288" y="0" width="1" height="20"/><rect x="290" y="0" width="1" height="20"/><rect x="293" y="0" width="1" height="20"/><rect x="297" y="0" width="1" height="20"/><rect x="299" y="0" width="1" height="20"/><rect x="302" y="0" width="1" height="20"/><rect x="306" y="0" width="1" height="20"/><rect x="308" y="0" width="1" height="20"/><rect x="311" y="0" width="1" height="20"/><rect x="315" y="0" width="1" height="20"/><rect x="317" y="0" width="1" height="20"/></svg></div><div class="mono right">PAGE 02 / 02</div></div>
+</section>
+
+<script>
+  var p = new URLSearchParams(location.search).get('p');
+  if (p) { document.querySelectorAll('.page').forEach(function(el,i){ if(i+1 !== Number(p)) el.style.display='none'; }); }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* ===== MOTION: 浏览器交互（静态导出 ?static=1 时跳过） ===== */
+(function(){
+  if(new URLSearchParams(location.search).get('static')==='1') return;
+  // 照片扫描光带：注入覆盖层，不改动原始版面结构
+  document.querySelectorAll('.photo').forEach(function(p){
+    var s=document.createElement('div'); s.className='photo-scan'; p.appendChild(s);
+  });
+  // 页签点击：切到对应页（两页连续显示时滚动；?p=单页时跳转 URL）
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      var go = t.textContent.indexOf('过往')>=0 ? 2 : 1;
+      var cur = new URLSearchParams(location.search).get('p');
+      var target = document.getElementById('p'+go);
+      if(cur){ location.search='?p='+go+'&fx=1'; }
+      else if(target){ target.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* ============================================================
+ * 第一页底部 · 四幕像素短剧（精细版 / 无文字 / 连贯叙事 / 实时反馈）
+ * 1 打电话 → 2 匕首 → 3 枪 → 4 泥头车；倒下者留场累积。
+ * 反馈：命中停顿 hitstop / 画面震动 / 粒子飞溅 / 速度线 / 血迹留痕
+ * 交互：悬停显示进度 / 单击暂停继续 / 双击重播（纯图形，无文字）
+ * ============================================================ */
+(function () {
+  if (new URLSearchParams(location.search).get('static') === '1') return;
+  var inner = document.querySelector('#p1 .inner');
+  if (!inner || window.__storyStarted) return;
+  window.__storyStarted = true;
+
+  var C = {
+    bg: "#080f1e", line: "#2b4670", body: "#5aa9ff",
+    hi: "#ff5c9e", danger: "#ff4d6d", text: "#ffd166", dim: "#2b3a5c"
+  };
+
+  var strip = document.createElement('div');
+  strip.className = 'story-strip';
+  strip.style.cursor = 'pointer';
+  var cv = document.createElement('canvas');
+  strip.appendChild(cv);
+  inner.appendChild(strip);
+  var ctx = cv.getContext('2d');
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    var r = strip.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(48, Math.round(r.height));
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function px(x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function rush(t, start, dur, fromX, toX) {
+    if (t < start) return fromX;
+    if (t >= start + dur) return toX;
+    return fromX + (toX - fromX) * easeOut((t - start) / dur);
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  // ---------- 确定性粒子：位置由命中时刻推导，可暂停/定格 ----------
+  function spray(x, y, t0, t, count, color, o) {
+    var age = t - t0;
+    if (age < 0 || age > o.life) return;
+    for (var i = 0; i < count; i++) {
+      var ang = ((i * 137.508 + o.seed) % 360) * Math.PI / 180;
+      var sp = o.sp * (0.45 + ((i * 37) % 11) / 11);
+      var xp = x + Math.cos(ang) * sp * age;
+      var yp = y + Math.sin(ang) * sp * age + o.g * age * age;
+      var sz = Math.max(1, Math.round(o.size * (1 - age / o.life)));
+      px(xp - sz / 2, yp - sz / 2, sz, sz, color);
+    }
+  }
+  // 冲击环
+  function ring(x, y, t0, t, life, r, color) {
+    var a = (t - t0) / life;
+    if (a < 0 || a > 1) return;
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 2 + r * a, 0, Math.PI * 2); ctx.stroke();
+  }
+  // 命中震动（确定性伪随机）
+  function shake(t, t0, dur, amp) {
+    var age = t - t0;
+    if (age < 0 || age > dur) return { x: 0, y: 0 };
+    var k = 1 - age / dur;
+    return { x: Math.sin(age * 101) * amp * k, y: Math.cos(age * 137) * amp * k * 0.55 };
+  }
+  // 速度线
+  function speedLines(x, y, t, s, color, dir) {
+    for (var i = 0; i < 5; i++) {
+      var off = ((t * 60 + i * 23) % 60);
+      var len = 5 + (i % 3) * 4;
+      px(x - dir * (off + len) * s, y - 12 * s + i * 5 * s, len * s, s, color);
+    }
+  }
+
+  // ---------- 像素小人（精细：轮廓/头发/五官/衣领/腰带/鞋）----------
+  function guy(x, y, color, o) {
+    o = o || {};
+    var s = o.s || 1;
+    var D = o.dark || C.line;
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    if (o.a) ctx.rotate(o.a);
+    if (o.flip) ctx.scale(-1, 1);
+    var sw = o.walk ? Math.sin(o.walk) * 2.8 * s : 0;
+
+    // 地面投影
+    px(-11 * s, -1 * s, 22 * s, 2 * s, C.bg);
+
+    // 腿：轮廓 + 裤 + 鞋
+    px(-7 * s + sw, -15 * s, 5.5 * s, 15 * s, D);
+    px(-6 * s + sw, -15 * s, 3.5 * s, 13 * s, color);
+    px(1 * s - sw, -15 * s, 5.5 * s, 15 * s, D);
+    px(2 * s - sw, -15 * s, 3.5 * s, 13 * s, color);
+    px(-9 * s + sw, -3 * s, 8 * s, 3 * s, D);
+    px(0 * s - sw, -3 * s, 8 * s, 3 * s, D);
+
+    // 躯干：轮廓 + 衣身 + 右侧暗部 + 领口 + 口袋 + 腰带
+    px(-9 * s, -32 * s, 18 * s, 18 * s, D);
+    px(-8 * s, -31 * s, 16 * s, 16 * s, color);
+    px(3 * s, -31 * s, 5 * s, 16 * s, D);
+    px(-8 * s, -31 * s, 16 * s, 2 * s, C.hi);
+    px(-6 * s, -27 * s, 5 * s, 4 * s, D);
+    px(-5 * s, -26 * s, 3 * s, 1 * s, C.hi);
+    px(-8 * s, -18 * s, 16 * s, 2.5 * s, D);
+    px(-1.5 * s, -18 * s, 3 * s, 2.5 * s, C.hi);
+
+    // 头：轮廓 + 脸 + 头发 + 鬓角 + 五官
+    px(-7 * s, -48 * s, 14 * s, 17 * s, D);
+    px(-6 * s, -47 * s, 12 * s, 15 * s, color);
+    px(-6 * s, -48 * s, 12 * s, 4 * s, D);          // 头发
+    px(-7 * s, -46 * s, 2 * s, 4 * s, D);           // 后鬓
+    px(4 * s, -50 * s, 3 * s, 2 * s, D);            // 翘发
+    px(-4 * s, -42 * s, 4 * s, 3 * s, C.text);      // 左眼白
+    px(1 * s, -42 * s, 4 * s, 3 * s, C.text);       // 右眼白
+    px(-3 * s, -41 * s, 2 * s, 2 * s, C.bg);        // 左瞳
+    px(2 * s, -41 * s, 2 * s, 2 * s, C.bg);         // 右瞳
+    px(-2 * s, -37 * s, 5 * s, 1.2 * s, D);         // 嘴
+    px(-8 * s, -42 * s, 2 * s, 3 * s, color);       // 耳
+
+    // 手臂
+    if (o.arm === 'phone') {
+      px(-12 * s, -29 * s, 4 * s, 13 * s, color); px(-12 * s, -29 * s, 4 * s, 1.5 * s, D);
+      px(-14 * s, -44 * s, 3.5 * s, 8 * s, color); px(-14 * s, -44 * s, 3.5 * s, 1.5 * s, D);
+    } else if (o.arm === 'stab' || o.arm === 'gun') {
+      px(7 * s, -29 * s, 14 * s, 4.5 * s, color); px(7 * s, -29 * s, 14 * s, 1.5 * s, D);
+      px(-12 * s, -28 * s, 4 * s, 12 * s, color);
+    } else if (o.arm === 'up') {
+      px(-13 * s, -39 * s, 4 * s, 14 * s, color);
+      px(9 * s, -39 * s, 4 * s, 14 * s, color);
+    } else {
+      px(-12 * s, -28 * s, 4 * s, 13 * s, color);
+      px(8 * s, -28 * s, 4 * s, 13 * s, color);
+    }
+    ctx.restore();
+  }
+
+  // 倒地者：永久留场，头/身/腿分明 + 地面血迹
+  function corpse(x, y, color, s, dir) {
+    ctx.save();
+    ctx.globalAlpha = 0.78;
+    var headX = dir < 0 ? x - 16 * s : x + 16 * s;
+    var legX = dir < 0 ? x + 14 * s : x - 14 * s;
+    var top = y - 12 * s;
+    px(x - 10 * s, top, 20 * s, 8 * s, C.line);
+    px(x - 9 * s, top + 1 * s, 18 * s, 6 * s, color);
+    px(x - 9 * s, top + 1 * s, 18 * s, 1.2 * s, C.hi);
+    px(headX - 6 * s, top - 1 * s, 12 * s, 10 * s, C.line);
+    px(headX - 5 * s, top, 10 * s, 8 * s, color);
+    px(headX + (dir < 0 ? -5 : 2) * s, top, 3 * s, 2 * s, C.bg); // 闭眼
+    px(legX - 3 * s, top - 1 * s, 9 * s, 3 * s, color);
+    px(legX - 3 * s, top + 5 * s, 9 * s, 3 * s, color);
+    px(x - 5 * s, top - 5 * s, 10 * s, 2.5 * s, color);
+    px(x - 4 * s, top + 8 * s, 10 * s, 2.5 * s, color);
+    ctx.restore();
+    // 血迹留痕（永久）
+    px(x - 12 * s, y - 2 * s, 5 * s, 2 * s, C.danger);
+    px(x + 6 * s, y - 1 * s, 7 * s, 2 * s, C.danger);
+    px(x - 2 * s, y - 3 * s, 3 * s, 3 * s, C.danger);
+  }
+
+  // 电话（含波形）
+  function phone(x, y, s) {
+    px(x, y, 4.5 * s, 10 * s, C.line);
+    px(x + s, y + s, 2.5 * s, 7 * s, C.hi);
+    ctx.strokeStyle = C.hi; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x + 2 * s, y + 5 * s, 8 * s, -1.15, 1.15); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 2 * s, y + 5 * s, 13 * s, -1.15, 1.15); ctx.stroke();
+  }
+
+  // 匕首（刀尖朝左：柄缠纹/护手/刀身高光/血槽/刀尖）
+  function knife(x, y, s, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a || 0);
+    px(-1 * s, -3 * s, 12 * s, 7 * s, C.line);                    // 握柄
+    for (var i = 0; i < 4; i++) px(i * 2.8 * s, -3 * s, 1.2 * s, 7 * s, C.danger); // 缠纹
+    px(-1 * s, -3 * s, 2 * s, 7 * s, C.hi);                       // 柄尾环
+    px(10 * s, -6 * s, 3.5 * s, 13 * s, C.hi);                    // 护手
+    px(10 * s, -6 * s, 3.5 * s, 2 * s, C.text);
+    px(-19 * s, -4 * s, 21 * s, 8 * s, C.hi);                     // 刀身
+    px(-19 * s, -4 * s, 21 * s, 2.5 * s, C.text);                 // 上刃高光
+    px(-19 * s, 1 * s, 21 * s, 3 * s, C.line);                    // 下刃暗面
+    px(-15 * s, -0.5 * s, 13 * s, 1.2 * s, C.bg);                 // 血槽
+    px(-26 * s, -2.5 * s, 8 * s, 5 * s, C.text);                  // 刀尖
+    px(-28 * s, -1 * s, 3 * s, 2 * s, C.hi);
+    ctx.restore();
+  }
+
+  // 手枪（枪口朝左：套筒/枪管/准星/扳机护圈/弹匣/握把/高光）
+  function gun(x, y, s) {
+    ctx.save(); ctx.translate(x, y);
+    px(-26 * s, -8 * s, 28 * s, 9 * s, C.line);                   // 套筒
+    px(-24 * s, -7 * s, 24 * s, 2 * s, C.hi);                     // 套筒高光
+    px(-26 * s, 0 * s, 28 * s, 1.5 * s, C.text);                  // 套筒底线
+    px(-8 * s, -5 * s, 6 * s, 3 * s, C.dim);                      // 抛壳口
+    px(-36 * s, -6 * s, 11 * s, 6 * s, C.line);                   // 枪管
+    px(-38 * s, -6 * s, 3 * s, 6 * s, C.hi);                      // 枪口
+    px(-38 * s, -4 * s, 1.2 * s, 2 * s, C.bg);
+    px(-2 * s, -10 * s, 2.5 * s, 2.5 * s, C.text);                // 后准星
+    px(-35 * s, -9 * s, 2.5 * s, 3 * s, C.text);                  // 前准星
+    px(-13 * s, 1 * s, 10 * s, 8 * s, C.line);                    // 扳机护圈
+    px(-11 * s, 2.5 * s, 6 * s, 5 * s, C.bg);
+    px(-8 * s, 3 * s, 2 * s, 3 * s, C.text);                      // 扳机
+    px(-3 * s, 1 * s, 10 * s, 17 * s, C.line);                    // 握把
+    px(-2 * s, 2 * s, 8 * s, 15 * s, C.dim);
+    for (var i = 0; i < 5; i++) px(-1 * s, (4 + i * 3) * s, 6 * s, 1 * s, C.hi); // 防滑纹
+    ctx.restore();
+  }
+  function muzzle(x, y, s, t, t0) {
+    var k = 1 - clamp((t - t0) / 0.22, 0, 1);
+    if (k <= 0) return;
+    var r = 8 * s * k;
+    px(x - r, y - 2 * s, r, 4 * s, C.hi);
+    px(x - r * 0.7, y - 5 * s * k, r * 0.7, 10 * s * k, C.text);
+    px(x - r * 0.4, y - 1 * s, r * 0.4, 2 * s, C.bg);
+  }
+  // 抛壳（确定性：向右上飞出带旋转）
+  function shells(x, y, t0, t, s) {
+    var age = t - t0;
+    if (age < 0 || age > 1.1) return;
+    for (var i = 0; i < 3; i++) {
+      var a = (i * 0.16);
+      var xp = x + (30 + i * 12) * s * (age - a) * 1.6;
+      var yp = y - (22 + i * 8) * s * (age - a) + 60 * s * (age - a) * (age - a);
+      if (age < a) continue;
+      px(xp, yp, 2.5 * s, 4 * s, C.text);
+      px(xp, yp, 2.5 * s, 1 * s, C.hi);
+    }
+  }
+
+  // 泥头车（车头朝左：驾驶室/车窗/格栅/车灯/货斗栏板/轮辐/排气）
+  function truck(x, y, s, wheelPhase) {
+    // 货斗（右）
+    px(x - 26 * s, y - 24 * s, 74 * s, 24 * s, C.danger);
+    px(x - 26 * s, y - 24 * s, 74 * s, 3 * s, C.hi);
+    px(x - 26 * s, y - 30 * s, 74 * s, 6 * s, C.line);
+    for (var i = 0; i < 7; i++) px(x - 23 * s + i * 11 * s, y - 29 * s, 7 * s, 4 * s, C.hi);
+    px(x - 26 * s, y - 9 * s, 74 * s, 2 * s, C.line);
+    for (var j = 0; j < 6; j++) px(x - 22 * s + j * 13 * s, y - 17 * s, 1.5 * s, 8 * s, C.line); // 栏板筋
+    // 驾驶室（左）
+    px(x - 62 * s, y - 33 * s, 38 * s, 33 * s, C.danger);
+    px(x - 62 * s, y - 33 * s, 38 * s, 3 * s, C.hi);
+    px(x - 57 * s, y - 28 * s, 20 * s, 13 * s, C.hi);              // 挡风
+    px(x - 57 * s, y - 28 * s, 20 * s, 2 * s, C.text);
+    px(x - 50 * s, y - 26 * s, 1.5 * s, 11 * s, C.line);           // 窗框
+    px(x - 58 * s, y - 12 * s, 22 * s, 2 * s, C.line);             // 车门线
+    px(x - 44 * s, y - 10 * s, 6 * s, 1.5 * s, C.text);            // 门把
+    px(x - 36 * s, y - 31 * s, 8 * s, 2 * s, C.line);              // 后视镜杆
+    px(x - 39 * s, y - 33 * s, 5 * s, 4 * s, C.line);
+    // 车头前脸
+    px(x - 68 * s, y - 16 * s, 7 * s, 16 * s, C.danger);
+    px(x - 69 * s, y - 14 * s, 4 * s, 5 * s, C.text);              // 车灯
+    px(x - 69 * s, y - 6 * s, 8 * s, 3 * s, C.line);               // 保险杠
+    for (var g = 0; g < 3; g++) px(x - 67 * s + g * 2 * s, y - 11 * s, 1 * s, 4 * s, C.line); // 格栅
+    // 车轮（轮辐随 phase 转）
+    var wheels = [-46, -10, 26];
+    for (var k = 0; k < wheels.length; k++) {
+      var wx = x + wheels[k] * s, wy = y - 8 * s;
+      px(wx - 9 * s, wy - 1 * s, 18 * s, 11 * s, C.line);
+      px(wx - 6 * s, wy + 2 * s, 12 * s, 8 * s, C.dim);
+      px(wx - 5 * s, wy + 3 * s, 10 * s, 6 * s, C.text);
+      var ph = (wheelPhase + k) % 4;
+      px(wx - 4 * s, wy + (ph === 0 ? 3 : 6) * s, 8 * s, 1.5 * s, C.bg);
+      px(wx - 1.5 * s, wy + (ph < 2 ? 4 : 5) * s, 3 * s, 3 * s, C.bg);
+    }
+    // 排气烟
+    if (wheelPhase % 2 === 0) {
+      px(x + 49 * s, y - 22 * s, 4 * s, 4 * s, C.dim);
+      px(x + 54 * s, y - 26 * s, 3 * s, 3 * s, C.dim);
+    }
+  }
+
+  // ---------- 连续时间轴 ----------
+  var T = 14.0;
+  var t1 = 4.0, t2 = 6.4, t3 = 10.3, t3End = 10.9;
+  var carStart = 8.9; // 车冲入时刻（窗口更短 → 更快）
+
+  function draw(t, paused, hover) {
+    ctx.clearRect(0, 0, W, H);
+
+    // 命中震动（整幅画面）
+    var sh = { x: 0, y: 0 };
+    if (t >= t1 && t < t1 + 0.3) sh = shake(t, t1, 0.3, 3);
+    else if (t >= t2 && t < t2 + 0.3) sh = shake(t, t2, 0.3, 4);
+    else if (t >= t3 && t < t3 + 0.4) sh = shake(t, t3, 0.4, 7);
+    ctx.save();
+    ctx.translate(sh.x, sh.y);
+
+    // 地面（更丰富：主体线 + 短刻度 + 碎砾）
+    px(0, H - 5, W, 1, C.line);
+    for (var gx = 0; gx < W; gx += 20) px(gx, H - 4, 8, 1, C.dim);
+    for (var r = 0; r < W; r += 47) px(r + (r % 7), H - 7, 2, 1, C.dim);
+
+    var s = Math.max(1, H / 55);
+    var by = H - 6;
+    // 枪口到人物中心约 72*s；枪手须离2号尸体至少这么远，枪口才不会越过2号
+    var GUN_REACH = 72 * s;
+    var g1x = W * 0.12, g2x = W * 0.25;
+    var g3x = Math.max(W * 0.43, g2x + GUN_REACH + 6 * s);
+    var g3land = g2x + 34 * s; // 被撞飞后落在2号右侧
+    var launch = t3 - 0.08;    // 起跳时刻：车头刚接触即离地
+
+    // 泥头车位置（提前计算，供尸体"被车碾过消失"判断共用）
+    // 车头最左端 = carX - 69*s；车尾最右端 = carX + 48*s
+    var carAtHit = g3x + 69 * s;
+    var speed = (W + 130 - carAtHit) / (t3 - carStart);
+    var carX = t < carStart ? W + 130
+      : (t < t3 ? (W + 130) - speed * (t - carStart)
+                : carAtHit - speed * 0.86 * (t - t3));
+    var carTail = carX + 48 * s; // 车身最右端：越过尸体即视为碾过
+
+    // 尸体 + 血迹留痕（留场，直到被车碾过才消失）
+    if (t >= t1 && carTail > g1x) corpse(g1x, by, C.body, s, -1);
+    if (t >= t2 && carTail > g2x) corpse(g2x, by, C.hi, s, -1);
+    if (t >= t3End && carTail > g3land) corpse(g3land, by, C.body, s, 1);
+    // 碾过瞬间：碎屑粒子（按车尾经过该位置的确定时刻触发）
+    if (t >= carStart) {
+      var tailAtHit = carAtHit + 48 * s;
+      var tailSpeed = speed * 0.86;
+      var cross1 = t3 + (tailAtHit - g1x) / tailSpeed;
+      var cross2 = t3 + (tailAtHit - g2x) / tailSpeed;
+      if (t >= cross1 && t < cross1 + 0.35)
+        spray(g1x, by - 4 * s, cross1, t, 8, C.danger, { life: 0.35, sp: 30 * s, g: 100 * s, size: 2 * s, seed: 7 });
+      if (t >= cross2 && t < cross2 + 0.35)
+        spray(g2x, by - 4 * s, cross2, t, 8, C.danger, { life: 0.35, sp: 30 * s, g: 100 * s, size: 2 * s, seed: 13 });
+    }
+
+    // 1号 从左冲入后站定打电话
+    if (t < t1) {
+      var enter = t < 0.95;
+      var p1 = enter ? rush(t, 0, 0.95, -28 * s, g1x) : g1x;
+      if (enter) speedLines(p1, by, t, s, C.dim, 1);
+      guy(p1, by, C.body, { s: s, arm: enter ? 'up' : 'phone', walk: enter ? t * 9 : Math.sin(t * 2) });
+      if (!enter) phone(g1x - 14 * s, by - 44 * s, s);
+    }
+
+    // 2号 匕首手
+    if (t >= 2.4 && t < t2) {
+      var p2 = rush(t, 2.4, 1.3, W + 44, g2x);
+      var run2 = t < 3.7, stab = t >= 3.5 && t < 4.25;
+      if (run2) speedLines(p2, by, t, s, C.dim, -1);
+      guy(p2, by, C.hi, { s: s, flip: true, arm: stab ? 'stab' : (run2 ? 'up' : 'none'), walk: run2 ? t * 9 : 0 });
+      var ka = 0, kx = p2 - 9 * s, ky = by - 17 * s;
+      if (stab) {
+        var q = (t - 3.5) / 0.75;
+        if (q < 0.35) { ka = -q / 0.35 * 1.15; kx = p2 - 17 * s; ky = by - 36 * s; }
+        else if (q < 0.58) { ka = -1.15 + (q - 0.35) / 0.23 * 1.5; kx = p2 - 32 * s; ky = by - 30 * s; }
+        else { ka = 0.35 * (1 - (q - 0.58) / 0.42); kx = p2 - 24 * s; ky = by - 23 * s; }
+      }
+      knife(kx, ky, s, ka);
+      // 命中瞬间：闪光 + 血粒子 + 冲击环
+      if (t >= t1 && t < t1 + 0.12) {
+        ring(g1x, by - 26 * s, t1, t, 0.3, 22 * s, C.hi);
+        spray(g1x + 3 * s, by - 26 * s, t1, t, 16, C.danger, { life: 0.9, sp: 42 * s, g: 120 * s, size: 3 * s, seed: 11 });
+      }
+    }
+
+    // 3号 枪手（站立到起跳时刻为止，之后交给飞行动画）
+    if (t >= 4.9 && t < launch) {
+      var p3 = rush(t, 4.9, 1.3, W + 44, g3x);
+      var run3 = t < 6.0, shoot = t >= 6.0 && t < 6.65;
+      if (run3) speedLines(p3, by, t, s, C.dim, -1);
+      guy(p3, by, C.body, { s: s, flip: true, arm: shoot ? 'gun' : (run3 ? 'up' : 'none'), walk: run3 ? t * 9 : 0 });
+      var gx3 = p3 - 34 * s - (shoot && t < 6.35 ? 3 * s : 0);
+      gun(gx3, by - 30 * s, s);
+      if (t >= t2 && t < t2 + 0.22) muzzle(gx3 - 38 * s, by - 28 * s, s, t, t2);
+      if (t >= t2 && t < t2 + 1.0) shells(gx3 - 6 * s, by - 30 * s, t2, t, s);
+      if (t >= t2 && t < t2 + 0.12) {
+        ring(g2x, by - 26 * s, t2, t, 0.32, 26 * s, C.text);
+        spray(g2x + 3 * s, by - 26 * s, t2, t, 20, C.danger, { life: 1.0, sp: 55 * s, g: 140 * s, size: 3 * s, seed: 29 });
+      }
+    }
+
+    // 4号 泥头车（加速冲入自右向左，10.3s 车头撞飞3号）
+    if (t >= carStart) {
+      var wp = Math.floor(t * 16);
+      truck(carX, by, s, wp);
+      // 速度线 + 扬尘
+      for (var d = 0; d < 4; d++) px(carX + 52 * s + ((t * 90 + d * 17) % 40) * s, by - (6 + d * 4) * s, (6 + d * 3) * s, s, C.dim);
+      if (t >= t3 && t < t3 + 1.2) {
+        spray(carX - 60 * s, by - 4 * s, t3, t, 22, C.dim, { life: 1.1, sp: 48 * s, g: 90 * s, size: 3 * s, seed: 41 });
+      }
+      // 3号被撞飞：起跳提前 0.08s，车头刚接触时人已经离地翻滚
+      if (t >= launch && t < t3End) {
+        var age = t - launch;
+        var dur = t3End - launch;             // 飞行时长
+        var vx = (g3land - g3x) / dur;        // 水平速度（向左）
+        var vy = -H * 2.2;                    // 垂直初速（向上，px/s）——飞得更高更猛
+        var grav = -2 * vy / dur;             // 重力：保证 dur 时落回地面
+        var fx = g3x + vx * age;
+        var fy = by + vy * age + 0.5 * grav * age * age;
+        guy(fx, fy, C.body, { s: s, a: age * 16, arm: 'up' }); // 16rad/s 快速翻滚
+      }
+      if (t >= t3 && t < t3 + 0.14) {
+        ring(g3x, by - 22 * s, t3, t, 0.34, 32 * s, C.hi);
+        spray(g3x, by - 22 * s, t3, t, 24, C.danger, { life: 1.1, sp: 68 * s, g: 150 * s, size: 3.5 * s, seed: 57 });
+      }
+    }
+
+    ctx.restore(); // 震动
+
+    // ---------- 交互反馈（纯图形）----------
+    if (hover || paused) {
+      // 顶部进度条
+      px(0, 0, W, 2, C.dim);
+      px(0, 0, W * (t / T), 2, C.hi);
+      // 右上：暂停图标（两竖条）或播放三角
+      if (paused) {
+        px(W - 14, 6, 3, 9, C.hi); px(W - 9, 6, 3, 9, C.hi);
+      } else {
+        px(W - 14, 6, 2, 9, C.hi); px(W - 12, 8, 2, 5, C.hi); px(W - 10, 10, 2, 1, C.hi);
+      }
+    }
+  }
+
+  // ---------- 播放控制：命中停顿 + 暂停/重播 ----------
+  var sim = 0, last = performance.now(), paused = false, hover = false;
+  var freeze = 0, done1 = false, done2 = false, done3 = false;
+
+  strip.addEventListener('mouseenter', function () { hover = true; });
+  strip.addEventListener('mouseleave', function () { hover = false; });
+  strip.addEventListener('click', function () { paused = !paused; last = performance.now(); });
+  strip.addEventListener('dblclick', function () { sim = 0; freeze = 0; done1 = done2 = done3 = false; paused = false; });
+
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) {
+      // 命中停顿：跨过命中点时冻结画面短暂时间
+      if (sim >= t1 && !done1) { freeze = 0.09; done1 = true; }
+      if (sim >= t2 && !done2) { freeze = 0.11; done2 = true; }
+      if (sim >= t3 && !done3) { freeze = 0.14; done3 = true; }
+      if (freeze > 0) freeze -= dt;
+      else {
+        sim += dt;
+        if (sim >= T) { sim = 0; done1 = done2 = done3 = false; }
+      }
+    }
+    draw(sim, paused, hover);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+</script>
+<script id="resume-decoration-script">
+(function(){
+  'use strict';
+  if(new URLSearchParams(location.search).get('static')==='1') document.documentElement.classList.add('resume-static');
+  document.querySelectorAll('.brand .pad').forEach(function(pad){
+    pad.insertAdjacentHTML('afterend','<svg class="pad-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4L20 19" stroke="#5aa9ff" stroke-width="3" fill="none"/><path d="M4 19L19 4" stroke="#ff5c9e" stroke-width="3" fill="none"/><path d="M5 4L20 19M4 19L19 4" stroke="#eef2ff" stroke-width=".7" fill="none"/></svg>');
+  });
+  document.querySelectorAll('.photo').forEach(function(photo){
+    var noise=document.createElement('div');
+    noise.className='portrait-interference';
+    noise.setAttribute('aria-hidden','true');
+    photo.appendChild(noise);
+  });
+  var ns='http://www.w3.org/2000/svg';
+  document.querySelectorAll('.hero-right').forEach(function(host){
+    var svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 220 170');
+    svg.setAttribute('class','dissolve pixel-matrix');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('focusable','false');
+    for(var row=0;row<8;row++){
+      for(var col=0;col<10;col++){
+        var index=row*10+col;
+        var x=42+col*14,y=31+row*14;
+        var angle=(index*137.508)*Math.PI/180;
+        var distance=14+(index*19%23);
+        var cell=document.createElementNS(ns,'rect');
+        cell.setAttribute('class','matrix-cell');
+        cell.setAttribute('x',x);cell.setAttribute('y',y);
+        cell.setAttribute('width','11');cell.setAttribute('height','11');
+        cell.setAttribute('fill',col<4?'#ff5c9e':col<6?'#c46fd0':'#5aa9ff');
+        cell.style.setProperty('--scatter-x',(Math.cos(angle)*distance).toFixed(2)+'px');
+        cell.style.setProperty('--scatter-y',(Math.sin(angle)*distance).toFixed(2)+'px');
+        svg.appendChild(cell);
+      }
+    }
+    // Preserve the original embedded material while replacing its visual treatment.
+    var original=host.querySelector('img.dissolve');
+    if(original){original.hidden=true;original.style.display='none';}
+    host.appendChild(svg);
+  });
+})();
+</script>
+</div><!-- /fit-wrap -->
+</div><!-- /fit-stage -->
+
+<script>
+/* 手机端整页等比缩放：仅在屏幕且视口窄于页面设计宽时启用。
+   用 transform:scale（微信/iOS Safari 内置浏览器均支持），
+   #fit-stage 显式撑出缩放后的高度，规避 transform 不改布局盒导致的底部留白。 */
+(function(){
+  var DESIGN_W = 210 * 96 / 25.4; // 210mm ≈ 793.7px
+  var stage = document.getElementById('fit-stage');
+  var wrap  = document.getElementById('fit-wrap');
+  var body = document.body, html = document.documentElement;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    // 桌面/宽屏或打印：不缩放
+    if (vw >= DESIGN_W + 4) {
+      html.classList.remove('mobile-fit'); body.classList.remove('mobile-fit');
+      wrap.style.transform = '';
+      if (stage) stage.style.height = '';
+      return;
+    }
+    html.classList.add('mobile-fit'); body.classList.add('mobile-fit');
+    var scale = Math.max(0.22, vw / DESIGN_W);
+    wrap.style.transform = 'scale(' + scale + ')';
+    // transform 不改布局高度：用 stage 撑出缩放后的真实高度，避免底部大片空白
+    if (stage) stage.style.height = Math.ceil(wrap.offsetHeight * scale) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
+  // 字体/图片加载后高度会变，再算一次确保 stage 高度准确
+  window.addEventListener('load', function(){ setTimeout(fit, 60); });
+})();
+</script>
+</body>
+</html>
