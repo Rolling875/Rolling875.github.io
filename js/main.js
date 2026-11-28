@@ -144,7 +144,9 @@ function initDetail() {
       p.attachments.map(function (a) {
         const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
         return '<a class="attachment" href="' + esc(a.file) + '"' + save + '><span class="file-icon">↓</span>' +
-          '<span>' + esc(a.title) + "</span></a>";
+          '<span class="dtitle">' + esc(a.title) + '</span>' +
+          (a.size ? '<span class="dsize">' + esc(a.size) + '</span>' : "") +
+          '<span class="daction">下载 ↓</span></a>';
       }).join("") + "</div></section>";
   }
 
