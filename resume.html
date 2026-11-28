@@ -81,18 +81,18 @@ body{background:radial-gradient(ellipse at 10% 6%,rgba(255,92,158,.13),transpare
 .hero-right .dissolve{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;opacity:.96;}
 
 /* 照片 + 个人简历 */
-.main{display:flex;gap:4mm;height:52mm;margin-top:4mm;}
-.photo{width:40mm;height:52mm;background:var(--bg2);position:relative;overflow:hidden;border:1px solid var(--pink);flex-shrink:0;box-shadow:1.2mm 1.2mm 0 rgba(90,169,255,.7);}
+.main{display:flex;gap:4mm;height:55mm;margin-top:3mm;}
+.photo{width:40mm;height:55mm;background:var(--bg2);position:relative;overflow:hidden;border:1px solid var(--pink);flex-shrink:0;box-shadow:1.2mm 1.2mm 0 rgba(90,169,255,.7);}
 .photo img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block;}
 .photo::before{content:"";position:absolute;left:2mm;top:2mm;width:4mm;height:4mm;border-left:1.5px solid var(--pink);border-top:1.5px solid var(--pink);z-index:2;}
 .photo::after{content:"";position:absolute;right:2mm;bottom:2mm;width:4mm;height:4mm;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);z-index:2;}
 .photo-tag{position:absolute;left:2.5mm;top:2mm;color:var(--pink);font-size:6.2pt;letter-spacing:.12em;z-index:2;}
 .photo-foot{position:absolute;left:2.5mm;bottom:1.8mm;color:var(--sub);font-size:5.8pt;letter-spacing:.1em;z-index:2;}
 .dossier{flex:1;}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1mm 5mm;}
 .d-item{border-bottom:1px solid var(--line);padding-bottom:.9mm;}
 .d-key{font-size:6.8pt;letter-spacing:.12em;color:var(--sub);}
-.d-val{font-size:11.4pt;font-weight:700;margin-top:.4mm;color:#fff;word-break:break-all;line-height:1.1;}
+.d-val{font-size:10.6pt;font-weight:700;margin-top:.3mm;color:#fff;word-break:break-all;line-height:1.25;}
 
 /* 技能：一排四个 */
 .skills{margin-top:5mm;}
@@ -792,13 +792,14 @@ html.resume-static .portrait-interference,html.resume-static .photo-scan{display
     ctx.save();
     ctx.translate(sh.x, sh.y);
 
-    // 地面（更丰富：主体线 + 短刻度 + 碎砾）
-    px(0, H - 5, W, 1, C.line);
-    for (var gx = 0; gx < W; gx += 20) px(gx, H - 4, 8, 1, C.dim);
-    for (var r = 0; r < W; r += 47) px(r + (r % 7), H - 7, 2, 1, C.dim);
+    // 地面（更丰富：主体线 + 短刻度 + 碎砾）—— 地面下移，给角色头顶留空间
+    px(0, H - 2, W, 1, C.line);
+    for (var gx = 0; gx < W; gx += 20) px(gx, H - 1, 8, 1, C.dim);
+    for (var r = 0; r < W; r += 47) px(r + (r % 7), H - 4, 2, 1, C.dim);
 
-    var s = Math.max(1, H / 55);
-    var by = H - 6;
+    // 角色等比缩小并整体下移，避免头顶被上边框裁切
+    var s = Math.max(1, H / 62);
+    var by = H - 3;
     // 枪口到人物中心约 72*s；枪手须离2号尸体至少这么远，枪口才不会越过2号
     var GUN_REACH = 72 * s;
     var g1x = W * 0.12, g2x = W * 0.25;
