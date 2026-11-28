@@ -153,7 +153,7 @@ const PROJECTS = [
     category: "IP 改 MMORPG 手游",
     year: "2020.10 – 2021.5",
     summary: "IP 改 MMORPG 手游。",
-    tags: ["关卡负责人", "关卡底层", "场景规划", "副本模板"],
+    tags: ["关卡负责人", "关卡底层", "场景规划", "副本模板", "工作流搭建"],
     accent: "#7c6cff",
     cover: "images/covers/linglong.webp",
     role: "关卡负责人",
