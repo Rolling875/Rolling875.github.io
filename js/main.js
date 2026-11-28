@@ -19,12 +19,13 @@ function videoPageUrl(url) {
   return u.replace(/^https?:/, "https:");
 }
 
-// 生成 SMH 媒体库只读下载直链
+// 生成 SMH 媒体库只读下载直链（content_disposition=attachment 强制下载，保留原文件名）
 function smhDownloadUrl(file) {
   if (!SMH_DOWNLOAD || !file) return "";
   const path = String(file).split("/").map(function (seg) { return encodeURIComponent(seg); }).join("/");
   return SMH_DOWNLOAD.host + "/api/v1/file/" + encodeURIComponent(SMH_DOWNLOAD.library) +
-    "/-/" + path + "?access_token=" + encodeURIComponent(SMH_DOWNLOAD.token);
+    "/-/" + path + "?access_token=" + encodeURIComponent(SMH_DOWNLOAD.token) +
+    "&content_disposition=attachment&purpose=download";
 }
 
 function initials(name) {
@@ -129,10 +130,11 @@ function initDetail() {
       '<p class="hint">' + esc(SMH_DOWNLOAD.note) + '</p><div class="download-list">' +
       p.downloads.map(function (d) {
         const url = /^https?:\/\//i.test(d.file) ? d.file : smhDownloadUrl(d.file);
-        return '<a class="download-link" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        const save = d.saveName ? ' download="' + esc(d.saveName) + '"' : "";
+        return '<a class="download-link" href="' + esc(url) + '"' + save + ' rel="noopener">' +
           '<span class="file-icon">↓</span><span class="dtitle">' + esc(d.title) + '</span>' +
           (d.size ? '<span class="dsize">' + esc(d.size) + '</span>' : "") +
-          '<span class="daction">下载 ↗</span></a>';
+          '<span class="daction">下载 ↓</span></a>';
       }).join("") + "</div></section>";
   }
 
@@ -159,7 +161,8 @@ function initDetail() {
   if (p.attachments && p.attachments.length) {
     html += '<section class="detail-block"><h2>设计资料</h2><div class="attachment-list">' +
       p.attachments.map(function (a) {
-        return '<a class="attachment" href="' + esc(a.file) + '" download><span class="file-icon">↓</span>' +
+        const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
+        return '<a class="attachment" href="' + esc(a.file) + '"' + save + '><span class="file-icon">↓</span>' +
           '<span>' + esc(a.title) + "</span></a>";
       }).join("") + "</div></section>";
   }
