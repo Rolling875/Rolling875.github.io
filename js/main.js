@@ -138,6 +138,16 @@ function initDetail() {
       }).join("") + "</div></section>";
   }
 
+  // 设计文档下载（优先级更高，放在玩家视频之前）
+  if (p.attachments && p.attachments.length) {
+    html += '<section class="detail-block"><h2>工作及设计文档</h2><div class="attachment-list">' +
+      p.attachments.map(function (a) {
+        const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
+        return '<a class="attachment" href="' + esc(a.file) + '"' + save + '><span class="file-icon">↓</span>' +
+          '<span>' + esc(a.title) + "</span></a>";
+      }).join("") + "</div></section>";
+  }
+
   // 视频只放可点击链接（iframe 在内嵌预览环境常被拦截）
   if (p.videos && p.videos.length) {
     html += '<section class="detail-block"><h2>玩家视频</h2>' +
@@ -154,16 +164,6 @@ function initDetail() {
     html += '<section class="detail-block"><h2>' + esc(p.screenshotTitle || "截图") + '</h2><div class="gallery">' +
       p.screenshots.map(function (src) {
         return '<img src="' + esc(src) + '" alt="' + esc(p.title) + ' 截图" loading="lazy">';
-      }).join("") + "</div></section>";
-  }
-
-  // 设计文档下载
-  if (p.attachments && p.attachments.length) {
-    html += '<section class="detail-block"><h2>设计资料</h2><div class="attachment-list">' +
-      p.attachments.map(function (a) {
-        const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
-        return '<a class="attachment" href="' + esc(a.file) + '"' + save + '><span class="file-icon">↓</span>' +
-          '<span>' + esc(a.title) + "</span></a>";
       }).join("") + "</div></section>";
   }
 
