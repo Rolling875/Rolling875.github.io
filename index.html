@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林雨熙 · 关卡策划作品集</title>
+  <meta name="description" content="林雨熙的关卡策划作品集：开放世界、大地图与战斗关卡设计，含玩家视频与设计资料。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" id="brand">Linyuxi<span>.</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#works">作品</a>
+        <a href="#resume">简历</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 赛博小酒馆场景首页 -->
+    <section id="home" class="view view-home active">
+      <div class="stage">
+        <div class="stage-scene-wrap">
+          <div class="stage-scene">
+            <img class="scene-bg" src="images/tavern-bg.webp" alt="赛博酒吧">
+            <div class="scene-glow" aria-hidden="true"></div>
+            <img class="scene-char" src="images/bartender-full.webp" alt="站在吧台后的赛博酒保">
+            <img class="scene-counter" src="images/tavern-counter.webp" alt="" aria-hidden="true">
+            <div class="scene-scanlines" aria-hidden="true"></div>
+          </div>
+          <div class="speech-bubble">
+            <span class="bubble-tag mono">NPC / LIN YUXI</span>
+            <p id="welcome-text"></p><span class="bubble-caret" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="stage-hint mono">↑ 点击上方页签，逛逛我的作品</p>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section id="works" class="view">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <h2 class="sec-title">作品</h2>
+            <span class="sec-en mono">WORKS</span>
+            <span class="line"></span>
+          </div>
+          <p class="section-note">点开项目看详情，包含玩家视频、截图和设计资料。作品集仍在整理中，会持续补充。</p>
+        </div>
+        <div class="grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- 简历：沿用同一套顶部页签 -->
+    <section id="resume" class="view">
+      <iframe id="resume-frame" class="resume-frame" src="resume.html" title="林雨熙的简历"></iframe>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="view">
+      <div class="wrap section contact-section">
+        <p class="eyebrow mono">04 / CONTACT</p>
+        <h2 class="sec-title">聊聊合作或项目</h2>
+        <p class="muted">有想法、有岗位、或者只是想打声招呼，都欢迎联系。</p>
+        <div class="contact-actions">
+          <div class="wechat-panel">
+            <p class="qr-title mono">WECHAT / 扫码添加好友</p>
+            <img id="wechat-qr" src="images/wechat-qr.jpg" alt="微信二维码，扫码添加好友">
+            <p class="hint">备注「作品集」更容易通过。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span id="footer-name">你的名字</span>
+      <span>© <span id="footer-year">2026</span> · LEVEL DESIGNER / LIN YUXI</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
