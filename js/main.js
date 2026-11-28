@@ -183,7 +183,11 @@ function initDetail() {
   }
 
   // 项目介绍与我的职责放在最后
-  html += (p.description || []).map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("");
+  if (p.description && p.description.length) {
+    html += '<section class="detail-block"><h2>项目中的工作内容</h2>' +
+      p.description.map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("") +
+      "</section>";
+  }
 
   html += "</div>";
   detail.innerHTML = html;
