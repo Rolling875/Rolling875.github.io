@@ -58,9 +58,9 @@
       </div>
     </section>
 
-    <!-- 简历：沿用同一套顶部页签 -->
+    <!-- 简历：沿用同一套顶部页签；iframe 延迟到切到本页时加载 -->
     <section id="resume" class="view">
-      <iframe id="resume-frame" class="resume-frame" src="resume.html" title="林雨熙的简历"></iframe>
+      <iframe id="resume-frame" class="resume-frame" data-src="resume.html" title="林雨熙的简历"></iframe>
     </section>
 
     <!-- 联系 -->
@@ -72,7 +72,7 @@
         <div class="contact-actions">
           <div class="wechat-panel">
             <p class="qr-title mono">WECHAT / 扫码添加好友</p>
-            <img id="wechat-qr" src="images/wechat-qr.jpg" alt="微信二维码，扫码添加好友">
+            <img id="wechat-qr" data-src="images/wechat-qr.jpg" alt="微信二维码，扫码添加好友">
             <p class="hint">备注「作品集」更容易通过。</p>
           </div>
         </div>
