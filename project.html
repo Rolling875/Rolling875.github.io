@@ -5,7 +5,648 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>项目详情 · 作品集</title>
   <meta name="description" content="项目详情与试玩。">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- 内联 CSS：由 sync_inline.py 从 css/style.css 同步，减少跨境请求 -->
+  <style id="inline-css">
+/* ============================================================
+   作品集样式 —— 与简历同一套「赛博粉蓝」视觉语言
+   配色变量集中在 :root，想换色调改这里即可
+   ============================================================ */
+
+:root {
+  --bg: #080b16;
+  --bg2: #121a2e;
+  --bg3: #1a2440;
+  --pink: #ff5c9e;
+  --pink-d: #e63d80;
+  --blue: #5aa9ff;
+  --gold: #f9d77e;
+  --txt: #eef2ff;
+  --sub: #96a8cc;
+  --line: rgba(122, 158, 230, 0.28);
+  --surface: rgba(18, 26, 46, 0.92);
+  --surface-hover: rgba(26, 36, 64, 0.95);
+  --wrap: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: Consolas, "Courier New", monospace; }
+
+/* ---------- 背景：径向光晕 + 网格 + 缓慢扫描线 ---------- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 11, 22, 0.45), rgba(8, 11, 22, 0.7)),
+    url("images/tavern-bg.webp") center top / cover no-repeat,
+    radial-gradient(ellipse at 10% 6%, rgba(255, 92, 158, 0.13), transparent 44%),
+    linear-gradient(160deg, #0c1120, #080b16);
+}
+.page-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(140, 170, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 170, 235, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background: linear-gradient(180deg, transparent 0%, rgba(90, 169, 255, 0.16) 48%, rgba(90, 169, 255, 0.16) 52%, transparent 100%);
+  background-size: 100% 260px;
+  background-repeat: no-repeat;
+  animation: fxScan 12s linear infinite;
+}
+@keyframes fxScan {
+  0% { background-position: 0 -260px; }
+  100% { background-position: 0 1400px; }
+}
+
+.wrap { width: min(100% - 48px, var(--wrap)); margin: 0 auto; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(36px, 5.4vw, 58px); font-weight: 900; letter-spacing: 0.04em; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; }
+h3 { font-size: 18px; font-weight: 700; }
+p { margin: 0; }
+
+.muted { color: var(--sub); }
+
+.eyebrow {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+/* ---------- Header：简历同款顶栏与页签 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(90deg, rgba(13, 18, 32, 0.95), rgba(21, 30, 52, 0.92));
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 92, 158, 0.55);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, var(--pink) 0 9%, transparent 9% 14%, var(--blue) 14% 21%, transparent 21%);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "";
+  width: 10px; height: 10px;
+  background: var(--pink);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--pink), 11px 0 0 rgba(90, 169, 255, 0.9);
+  margin-right: 9px;
+}
+.brand span { color: var(--pink); }
+
+.nav { display: flex; gap: 6px; font-size: 13px; }
+.nav a {
+  position: relative;
+  padding: 8px 30px;
+  background: rgba(27, 36, 60, 0.9);
+  border: 1px solid rgba(90, 169, 255, 0.35);
+  color: var(--txt);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: filter 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.nav a.on {
+  background: linear-gradient(135deg, var(--pink), #ff86bd);
+  color: #1a0a16;
+  font-weight: 900;
+  border-color: var(--pink);
+  filter: drop-shadow(3px 3px 0 var(--blue));
+}
+.nav a:hover { color: #fff; border-color: var(--pink); filter: brightness(1.2); transform: translateY(-2px); }
+.nav a.on:hover { color: #1a0a16; filter: drop-shadow(3px 3px 0 var(--blue)) brightness(1.12); }
+
+/* ---------- Hero：斜切角色卡 ---------- */
+.hero { padding: 84px 0 60px; }
+.hero-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  background: linear-gradient(100deg, rgba(28, 38, 68, 0.96), rgba(12, 17, 32, 0.94));
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--pink), var(--blue));
+  z-index: 2;
+}
+.hero-badge {
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--pink), var(--pink-d));
+}
+.hero-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0 5px, transparent 5px 20px);
+}
+.hero-badge::after {
+  content: "";
+  position: absolute;
+  right: -14px; bottom: -14px;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(90, 169, 255, 0.85);
+  transform: rotate(45deg);
+}
+
+.hero-main { padding: 36px 40px 32px; }
+.hero-main h1 { color: #fff; animation: fxBreathe 4.5s ease-in-out infinite; }
+.hero-tagline { margin-top: 14px; font-size: 17px; color: var(--sub); max-width: 640px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+@keyframes fxBreathe {
+  0%, 100% { filter: none; }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 92, 158, 0.75)); }
+}
+
+.hero-stats { grid-column: 2; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); }
+.hero-stats div { display: flex; flex-direction: column; padding: 16px 40px 18px; border-right: 1px solid var(--line); }
+.hero-stats strong { font-family: Consolas, monospace; font-size: 25px; line-height: 1.2; color: var(--blue); text-shadow: 0 0 16px rgba(90, 169, 255, 0.5); }
+.hero-stats span { margin-top: 4px; font-size: 12px; letter-spacing: 0.1em; color: var(--sub); }
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--txt);
+  background: rgba(27, 36, 60, 0.9);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), #ff86bd);
+  border-color: var(--pink);
+  color: #1a0a16;
+  box-shadow: 3px 3px 0 var(--blue);
+}
+
+/* ---------- 章节标题：编号 + 中英标题 + 渐变横线 ---------- */
+.section { position: relative; padding: 64px 0; border-top: 1px solid var(--line); }
+.section-head { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 32px; }
+.section-head > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.sec-no {
+  background: var(--pink);
+  color: #160a14;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  padding: 6px 8px;
+  box-shadow: inset -6px 0 0 var(--blue);
+  animation: fxNoPulse 3.8s ease-in-out infinite;
+}
+@keyframes fxNoPulse {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.25); }
+}
+.sec-title { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; letter-spacing: 0.08em; color: #fff; }
+.sec-en { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--sub); }
+.section-head .line { flex: 1; min-width: 40px; height: 1px; background: linear-gradient(90deg, var(--pink), var(--line), transparent); }
+.section-note { color: var(--sub); font-size: 14px; line-height: 1.7; max-width: 100%; text-align: left; overflow-wrap: break-word; word-break: break-word; }
+.section-note:hover { color: var(--pink); }
+
+/* ---------- 作品卡片 ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card {
+  position: relative;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+.card::before {
+  content: "";
+  position: absolute; left: -1px; top: -1px; width: 14px; height: 14px;
+  border-left: 2px solid var(--pink); border-top: 2px solid var(--pink);
+  z-index: 3;
+}
+.card::after {
+  content: "";
+  position: absolute; right: -1px; bottom: -1px; width: 14px; height: 14px;
+  border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue);
+  z-index: 3;
+}
+.card:hover { transform: translateY(-4px); filter: brightness(1.08); box-shadow: 0 0 26px rgba(90, 169, 255, 0.35); }
+
+.card-cover {
+  position: relative;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg2);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.card-cover::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(140, 170, 235, 0.05) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(140, 170, 235, 0.05) 0 1px, transparent 1px 26px);
+}
+.cover-monogram { font-family: Consolas, monospace; font-size: 58px; font-weight: 900; color: rgba(255, 255, 255, 0.16); }
+.card-badges { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 1; display: flex; justify-content: space-between; gap: 8px; }
+.badge {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  color: var(--sub);
+  background: rgba(8, 12, 24, 0.85);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+.badge-play { background: var(--pink); border-color: var(--pink); color: #1a0a16; }
+
+.card-body { padding: 20px 22px 24px; }
+.card-cat { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--blue); margin-bottom: 8px; }
+.card-body h3 { font-size: 20px; font-weight: 900; letter-spacing: 0.04em; color: #fff; margin-bottom: 10px; }
+.card-summary { font-size: 14px; color: var(--sub); min-height: 48px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tag {
+  position: relative;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  color: var(--sub);
+  background: rgba(26, 36, 64, 0.65);
+  border: 1px solid var(--line);
+}
+.tag::before { content: ""; position: absolute; left: -1px; top: -1px; width: 4px; height: 4px; border-left: 1px solid var(--pink); border-top: 1px solid var(--pink); }
+
+/* ---------- 工作经历：菱形节点时间线 ---------- */
+.experience-list { position: relative; padding-left: 22px; }
+.experience-list::before {
+  content: "";
+  position: absolute; left: 3px; top: 8px; bottom: 8px; width: 1px;
+  background: linear-gradient(180deg, var(--pink), var(--blue));
+}
+.job-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.job-item::before {
+  content: "";
+  position: absolute; left: -26px; top: 28px;
+  width: 8px; height: 8px;
+  background: var(--pink);
+  border: 1px solid var(--blue);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(255, 92, 158, 0.7);
+}
+.job-period {
+  height: fit-content;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(135deg, var(--pink), var(--pink-d));
+  padding: 6px 10px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.job-content h3 { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+.job-role { font-family: Consolas, monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 10px; }
+.job-content p:last-child { font-size: 14px; color: var(--sub); }
+
+/* ---------- 关于 ---------- */
+.about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+.about-text { color: var(--sub); font-size: 17px; max-width: 640px; }
+.about-side h3 { font-size: 14px; font-weight: 900; letter-spacing: 0.08em; color: #fff; border-left: 3px solid var(--pink); padding-left: 10px; margin-bottom: 10px; }
+.about-side h3:nth-of-type(2) { margin-top: 28px; }
+.about-side p { margin-top: 8px; font-size: 14px; }
+.subhead { margin: 30px 0 14px; font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: #fff; }
+.advantage-list { list-style: none; margin: 0; padding: 0; color: var(--sub); font-size: 15px; }
+.advantage-list li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+.advantage-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; background: var(--pink); transform: rotate(45deg); box-shadow: 0 0 8px var(--pink); }
+.education { margin-top: 28px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.education h3 { font-size: 17px; font-weight: 900; color: #fff; }
+.education p { margin-top: 8px; color: var(--sub); font-size: 14px; }
+.inline-link { color: var(--pink); border-bottom: 1px solid var(--blue); }
+.inline-link:hover { filter: brightness(1.2); }
+
+/* ---------- 媒体与详情 ---------- */
+.video-list { display: grid; gap: 10px; }
+.video-link {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-size: 15px;
+  transition: border-color 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+}
+.video-link:hover { border-color: var(--pink); filter: brightness(1.15); transform: translateX(3px); }
+.video-link .play { color: var(--pink); font-size: 13px; }
+.video-link .vtitle { flex: 1; color: #fff; }
+.video-link .src { color: var(--blue); font-family: Consolas, monospace; font-size: 12px; white-space: nowrap; }
+
+.resume-frame { display: block; width: 100%; min-height: calc(100vh - 64px); border: 0; background: #080b16; }
+.hint { font-size: 13px; line-height: 1.6; color: var(--sub); }
+.attachment-list { display: grid; gap: 10px; }
+.attachment {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-size: 14px;
+  transition: filter 0.18s ease, border-color 0.18s ease;
+}
+.attachment:hover { border-color: var(--pink); filter: brightness(1.15); }
+.file-icon { width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(255, 92, 158, 0.14); color: var(--pink); border: 1px solid var(--line); }
+.clip-list { margin: 14px 0 0; padding-left: 20px; color: var(--sub); font-size: 14px; }
+.clip-list li { margin-bottom: 6px; }
+.download-list { display: grid; gap: 10px; }
+.download-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-size: 14px;
+  transition: border-color 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+}
+.download-link:hover { border-color: var(--blue); filter: brightness(1.15); transform: translateX(3px); }
+.download-link .dtitle, .attachment .dtitle { flex: 1; color: #fff; }
+.download-link .dsize, .attachment .dsize { color: var(--sub); font-family: Consolas, monospace; font-size: 12px; white-space: nowrap; }
+.download-link .daction, .attachment .daction { color: var(--blue); font-size: 12px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .download-link, .attachment { flex-wrap: wrap; gap: 8px 10px; }
+  .download-link .dtitle, .attachment .dtitle { flex-basis: calc(100% - 40px); }
+  .download-link .dsize, .attachment .dsize { margin-left: 36px; }
+}
+
+.detail-wrap { padding: 48px 0 96px; min-height: 70vh; }
+.back-link { display: inline-block; color: var(--blue); font-size: 13px; letter-spacing: 0.06em; margin-bottom: 24px; }
+.back-link:hover { color: var(--pink); }
+.detail-head { position: relative; border-bottom: 1px solid var(--line); border: 1px solid var(--line); border-left: 3px solid var(--pink); padding: 20px 22px 22px; margin-bottom: 24px; background: var(--surface); border-radius: 0; }
+.detail-head h1 { font-size: clamp(26px, 3.8vw, 40px); color: #fff; text-shadow: 0 0 18px rgba(255, 92, 158, 0.35); margin-bottom: 10px; }
+.detail-head .eyebrow { border-left: 3px solid var(--blue); padding-left: 10px; }
+.detail-head .summary { font-size: 16px; color: var(--sub); max-width: 700px; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+.detail-meta div { display: flex; flex-direction: column; }
+.detail-meta dt { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--blue); }
+.detail-meta dd { margin: 2px 0 0; font-size: 14px; }
+
+.detail-body { max-width: 780px; }
+.detail-body p { margin-bottom: 18px; color: var(--sub); font-size: 17px; }
+.detail-block { margin-top: 52px; }
+.detail-block h2 { font-size: 22px; margin-bottom: 18px; padding-left: 12px; border-left: 3px solid var(--pink); color: #fff; }
+
+.embed-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #050810; border: 1px solid var(--line); box-shadow: inset 0 0 0 1px rgba(90, 169, 255, 0.12); overflow: hidden; }
+.embed-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.embed-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.embed-bar .hint { font-size: 13px; color: var(--sub); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.gallery img { width: 100%; border: 1px solid var(--line); display: block; }
+
+.detail-nav { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 72px; padding-top: 28px; font-size: 14px; }
+.detail-nav a { color: var(--sub); }
+.detail-nav a:hover { color: var(--pink); }
+.empty-state { padding: 80px 0; text-align: center; color: var(--sub); }
+
+/* ---------- 联系与页脚 ---------- */
+.contact-section { text-align: center; padding: 80px 0; }
+.contact-section .sec-title { margin-bottom: 12px; }
+.contact-actions { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 28px; }
+.wechat-panel {
+  position: relative;
+  width: min(100%, 340px);
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--pink);
+  box-shadow: inset 4px 0 0 rgba(90, 169, 255, 0.6);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  text-align: center;
+}
+.wechat-panel .qr-title { font-size: 11px; letter-spacing: 0.14em; color: var(--blue); margin-bottom: 12px; }
+.wechat-panel img { width: 100%; display: block; background: #fff; border: 1px solid var(--line); }
+.wechat-panel .hint { margin-top: 12px; font-size: 12px; }
+.site-footer { background: linear-gradient(90deg, #0d1220, #151e34); border-top: 1px solid rgba(255, 92, 158, 0.5); padding: 24px 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: Consolas, monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--sub); }
+.footer-inner span:first-child::before { content: "◆"; color: var(--pink); margin-right: 10px; text-shadow: 0 0 10px var(--pink); }
+
+/* ---------- 页签视图切换 ---------- */
+/* 锚点跳转时给 sticky 顶栏留出空间，避免视图顶部（含简历内页签）被盖住 */
+html { scroll-padding-top: 76px; }
+.view { display: none; scroll-margin-top: 76px; }
+.view.active { display: block; animation: viewIn 0.35s ease both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 赛博小酒馆场景首页 ---------- */
+.stage {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 36px 16px 64px;
+  overflow: hidden;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 48%;
+  width: min(900px, 96vw); height: min(700px, 90vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 158, 0.16), transparent 64%);
+  pointer-events: none;
+}
+/* 角色与酒吧在同一张图里（16:9 横向） */
+.stage-scene-wrap {
+  position: relative;
+  width: min(96vw, 1160px);
+  z-index: 1;
+}
+.stage-scene {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(255, 92, 158, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(90, 169, 255, 0.3), 0 0 42px rgba(255, 92, 158, 0.25);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.stage-scene img { display: block; }
+.scene-bg { width: 100%; height: auto; }
+/* 角色层：站在吧台后，露出完整上半身 */
+.scene-char {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 90%;
+  width: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 18px rgba(255, 92, 158, 0.35));
+}
+/* 霓虹光晕闪烁 */
+/* 吧台前景：盖住角色下半身，营造站在吧台后的层次 */
+.scene-counter {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, rgba(255, 92, 158, 0.14), transparent 42%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: neonPulse 3.2s ease-in-out infinite;
+}
+@keyframes neonPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+/* 缓慢下移的 CRT 扫描线 */
+.scene-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(90, 169, 255, 0.05) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+  animation: scanDrift 8s linear infinite;
+}
+@keyframes scanDrift { from { background-position: 0 0; } to { background-position: 0 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene-char, .scene-glow, .scene-scanlines { animation: none !important; }
+}
+
+/* 电脑版：对话框压在背景图底部，允许挡住一部分吧台 */
+.speech-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(86%, 820px);
+  z-index: 5;
+  padding: 16px 18px 14px;
+  background: rgba(8, 12, 24, 0.92);
+  border: 1px solid var(--pink);
+  box-shadow: inset 4px 0 0 var(--blue);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.bubble-tag { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--blue); }
+.speech-bubble p { margin-top: 8px; font-size: clamp(14px, 2.6vw, 19px); font-weight: 700; line-height: 1.5; color: #fff; min-height: 2.6em; white-space: pre-line; }
+.bubble-caret { display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--pink); animation: caretBlink 1s steps(1) infinite; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+.stage-hint { position: relative; margin: 0; text-align: center; white-space: nowrap; font-size: 11px; letter-spacing: 0.12em; color: var(--sub); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .wrap { width: min(100% - 28px, var(--wrap)); }
+  .header-inner { height: auto; min-height: 60px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 0; }
+  .nav { gap: 5px; flex-wrap: wrap; }
+  .nav a { padding: 6px 18px; font-size: 12px; }
+  .hero { padding: 48px 0 40px; }
+  .hero-panel { grid-template-columns: 66px 1fr; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .hero-badge b { font-size: 26px; }
+  .hero-badge small { font-size: 8px; }
+  .hero-main { padding: 24px 20px; }
+  .hero-stats { grid-column: 1 / 3; }
+  .hero-stats div { padding: 14px 20px; }
+  .section { padding: 48px 0; }
+  .section-head { flex-direction: column; align-items: stretch; }
+  .section-head .line { display: none; }
+  .section-note { text-align: left; }
+  .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .job-item { grid-template-columns: 1fr; gap: 10px; }
+  .job-item::before { left: -24px; }
+  .detail-head { padding: 16px 14px 18px; margin-bottom: 20px; }
+  .detail-meta { gap: 14px; margin-top: 12px; }
+  .detail-head h1 { font-size: clamp(24px, 6vw, 32px); margin-bottom: 8px; }
+  .detail-head .summary { font-size: 15px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .stage { min-height: calc(100vh - 116px); padding: 20px 12px 56px; gap: 14px; }
+  /* 手机版：对话框保持在图片下方，不遮挡吧台 */
+  .stage-scene-wrap { width: 96vw; }
+  .speech-bubble { position: static; transform: none; width: min(92%, 760px); margin: 0 auto; }
+  .stage-hint { font-size: 10px; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
 </head>
 <body>
   <div class="page-bg" aria-hidden="true"></div>
@@ -35,7 +676,570 @@
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <!-- 内联 JS：由 sync_inline.py 从 js/data.js / js/main.js 同步 -->
+  <script id="inline-data">
+/* ============================================================
+   作品集内容配置 —— 只需要改这个文件
+   所有文字、链接、作品都在下面，改完刷新页面即可看到效果
+   ============================================================ */
+
+// 个人信息与页面文案
+const SITE = {
+  name: "林雨熙",
+  // 顶栏显示的英文名，留空则取中文姓名前两字
+  brand: "Linyuxi",
+  role: "关卡策划 / Level Designer",
+  tagline: "开放世界、大地图与战斗关卡设计。这里放着我参与过的项目和能公开的设计资料。",
+  intro: "关卡策划，本科毕业于吉林动画学院数字媒体技术（游戏开发方向）。做过客户端程序，也带过关卡小组；从零研发到上线、从关卡底层搭建到编辑工具设计都有实际经验。擅长从程序、美术、策划多方面考虑问题，能独立完成游戏 Demo。",
+  location: "中国",
+  email: "linyuxiwangyi@163.com",
+  // 微信二维码图片（放在 images/ 目录，留空则不显示加微信按钮）
+  wechatQr: "images/wechat-qr.jpg",
+  // 社交链接，没有就留空数组 []
+  links: [],
+  // 任职优势（来自简历）
+  advantages: [
+    "拥有从零研发到上线项目的开发和维护经验。",
+    "曾担任关卡组组长，可以合理规划组内成员工作进度，并按组员特点分配工作。",
+    "游戏开发方向专业出身，有技术认知，各种游戏引擎上手较快，具备独立完成游戏 Demo 的能力。",
+    "27 年电子游戏龄，接触过数千款不同平台的游戏。"
+  ],
+  education: {
+    school: "吉林动画学院",
+    degree: "本科",
+    major: "数字媒体技术（游戏开发方向）",
+    period: "2013.9 – 2017.6",
+    note: "在校期间于三维游戏开发工作室担任程序、策划，并创立独立游戏团队；带领团队制作多款独立游戏，其中两个项目分别获「金翎奖」学生组三等奖、大创独立游戏设计省级二等奖。"
+  },
+  // 完整工作经历（简历第二页），作品集未整理完时也能看到全貌
+  experience: [
+    { period: "2023.11 – 至今", company: "卓越工坊", project: "Gangstar Mirage City（GSTM）", role: "大地图二组组长", detail: "UE4 类 GTA 开放世界手游。负责大地图郊区山区、大世界 PVP 及 PVPVE 玩法（世界事件、战场、据点）、车辆刷新规则与铺量、路网与表演点铺量，部分运营活动（世界杯、斋月）在开放世界的玩法设计，NPC 战前行为树制作。" },
+    { period: "2021.5 – 2023.11", company: "畅游", project: "代号：山海（PSH）", role: "关卡负责人", detail: "自创 IP 科幻山海经背景的世界探索 + 战棋手游。参与立项选型，负责战斗关卡底层搭建、关卡编辑工具设计与跟进、怪物战斗 AI 底层、关卡机制设计与审核、内容开放节奏规划、模板关与演示关制作。" },
+    { period: "2020.10 – 2021.5", company: "畅游", project: "灵笼", role: "关卡负责人", detail: "IP 改 MMORPG 手游。负责关卡底层搭建、编辑工具设计、Demo 关与演示关、关卡机制，游戏内全部场景规划，副本设计案模板制定。" },
+    { period: "2019.5 – 2020.10", company: "完美世界", project: "我的起源", role: "关卡策划", detail: "腾讯发行的半开放世界沙盒 MMORPG 手游。负责大地图地形、生态、资源分布、解谜玩法，各类 PVE 副本，节日与运营活动关卡，全部 PVP 活动关卡部分，怪物 NPC 行为树，公会据点模块化模板（至今在完美内部复用，有专利）。" },
+    { period: "2018.6 – 2019.5", company: "华清飞扬", project: "时之痕 / 罪恶之域", role: "关卡策划", detail: "高自由度开放世界 MMOARPG 手游。负责 PVE 副本与活动玩法关卡、怪物脚本与战斗、BOSS 模板、关卡流程与怪物 AI 脚本接口维护，部分大地图生态。" },
+    { period: "2017.7 – 2018.5", company: "赛亚人", project: "灵域 2", role: "UI / 系统 / 关卡策划", detail: "国风玄幻 MMORPG 手游。负责项目 UI、UE 设计与制作、2D 资源管理、活动优化、付费时装、装备与挑战副本、BOSS 与小怪行为、过场动画。" },
+    { period: "2016.12 – 2017.5", company: "网易", project: "天谕手游", role: "客户端程序（实习）", detail: "端游 IP 开发的 3D 幻想 MMORPG 手游。维护资源统计与监测工具并做更新优化，维护打包机，检测并协助改善游戏性能消耗。" }
+  ]
+};
+
+/* ------------------------------------------------------------
+   视频文件下载：腾讯云 SMH 媒体库（只读令牌，无上传/删除权限）
+   token 有效期 10 年，且每次访问后自动续期；如需手动吊销可在腾讯云控制台重置媒体库密钥
+   ------------------------------------------------------------ */
+const SMH_DOWNLOAD = {
+  host: "https://smh2nd0ry11yifb1.api.tencentsmh.cn",
+  library: "smh2nd0ry11yifb1",
+  token: "acctk021b7e351fmx0210nywjrnz9serx8tpjad3mpkjvaqymmtutqf3756cc5zxkqpexjxg7flgsfgvd74mnga2a78rflqffln2brjuyxc2uxu43wcu289xa399ae0c",
+  note: "点击链接直接下载视频，视频文件较大，建议电脑端操作，手机请注意流量。"
+};
+
+/* ------------------------------------------------------------
+   作品列表
+   每个 {...} 是一个项目，复制一整块就能新增项目
+
+   字段说明：
+   id          —— 英文短名，用于详情页链接，不要有空格
+   title       —— 项目名
+   category    —— 分类，例如「开放世界 / UE4 手游」
+   year        —— 年份
+   summary     —— 首页卡片上的一句话亮点
+   tags        —— 技术/玩法标签数组
+   accent      —— 主题色（十六进制），用于占位封面和详情页强调色
+   cover       —— 封面图路径，留空 "" 则自动生成渐变占位封面
+   role        —— 你在项目中的职责
+   duration    —— 开发周期
+   description —— 详情页正文段落数组
+   screenshots —— 截图路径数组
+   videos      —— 在线视频链接数组：{ title, url, source }，url 填可打开的观看页
+                  B 站："https://www.bilibili.com/video/BVxxx"
+                  YouTube："https://www.youtube.com/watch?v=视频ID"
+   downloads   —— 可下载的视频文件数组：{ title, file, size }，file 为 SMH 媒体库内路径
+   attachments —— 可下载的设计文档数组：{ title, file }
+   ------------------------------------------------------------ */
+const PROJECTS = [
+  {
+    id: "gstm",
+    title: "Gangstar Mirage City（GSTM）",
+    category: "开放世界 / UE4 手游",
+    year: "2023.11 – 至今",
+    summary: "由 UE4 引擎进行开发的类 GTA 开放世界手游项目。",
+    tags: ["上线项目", "大地图", "PVP / PVPVE", "世界事件", "车辆刷新", "行为树", "战场", "据点", "路网", "支线剧情任务", "运营活动关卡"],
+    accent: "#ff5c9e",
+    cover: "images/covers/gstm.webp",
+    role: "大地图二组组长",
+    duration: "2023.11 – 至今",
+    description: [
+      "本项目是在卓越工坊 GST 项目组任职期间参与的由 UE4 引擎进行开发的类 GTA 开放世界手游项目。",
+      "我曾在项目中担任大地图二组组长，主要负责大地图郊区、山区部分的设计及跟进，大世界 PVP 及 PVPVE 玩法（世界事件、战场、据点）的设计及跟进，大世界静置车辆刷新规则设计及铺量，大世界部分路网的铺量及维护，大世界部分表演点的铺量，部分运营活动（世界杯、斋月）在大世界上的玩法设计和跟进，NPC 战前行为树的需求收口及行为树制作。",
+      "项目前中期大地图二组成员的工作内容分配和审核。后续因项目组工作制度变动，工作方式不再为小组制，变为 PO 制后，不再负责组员的工作内容分配和审核，职责变更为模块设计、推进以及相关成员负责内容的验收。"
+    ],
+    screenshots: ["images/gst-ai-spawn.png", "images/gst-ai-config.png"],
+    screenshotTitle: "利用AI配表、种怪",
+    videos: [
+      { title: "足球场", url: "https://www.youtube.com/watch?v=85SlX9gIgWs", source: "YouTube" },
+      { title: "大世界战场PVP玩法-断点都市", url: "https://www.youtube.com/watch?v=S8WLU7mJf9A", source: "YouTube" },
+      { title: "世界事件-押运车豪劫", url: "https://www.youtube.com/watch?v=zcsMNMIFZzo", source: "YouTube" }
+    ],
+    downloads: [
+      { title: "大地图 · 郊区第一部分", file: "GST（2023-2026）/GST大地图-郊区第一部分.mp4", size: "1.60 GB" },
+      { title: "大地图 · 郊区第二部分 + 足球场", file: "GST（2023-2026）/GST大地图-郊区第二部分+足球场.mp4", size: "1.09 GB" },
+      { title: "大世界战场 PVP · 断点都市", file: "GST（2023-2026）/GST大世界战场PVP玩法-断点都市.mp4", size: "1.17 GB" },
+      { title: "大据点", file: "GST（2023-2026）/GST大据点.mp4", size: "0.77 GB" },
+      { title: "小据点", file: "GST（2023-2026）/GST小据点.mp4", size: "0.30 GB" },
+      { title: "支线剧情任务 · 家庭作坊", file: "GST（2023-2026）/GST支线剧情任务-家庭作坊.mp4", size: "1.69 GB" }
+    ],
+    attachments: [
+      { title: "大世界-郊区-大湿地TheSwamp", file: "大世界-郊区-大湿地TheSwamp.xlsx", saveName: "大世界-郊区-大湿地TheSwamp.xlsx", size: "196 MB" },
+      { title: "大世界战场PVP玩法-断点都市", file: "大世界战场PVP玩法-断点都市.xlsx", saveName: "大世界战场PVP玩法-断点都市.xlsx", size: "31 MB" }
+    ]
+  },
+  {
+    id: "psh",
+    title: "代号：山海（PSH）",
+    category: "世界探索 + 战棋手游",
+    year: "2021.5 – 2023.11",
+    summary: "自创 IP 科幻山海经为背景的世界探索 + 战棋手游。",
+    tags: ["关卡负责人", "关卡编辑工具", "底层搭建", "工作流搭建", "产出审核和修改方案"],
+    accent: "#5aa9ff",
+    cover: "images/covers/psh.webp",
+    role: "关卡负责人",
+    duration: "2021.5 – 2023.11",
+    description: [
+      "本项目是在畅游天龙工作室任职期间参与的自创 IP 科幻山海经为背景的世界探索 + 战棋手游。",
+      "我在项目中担任关卡负责人，参与立项选型，负责多种关卡战斗选型 Demo 的制作。",
+      "立项成功后主要负责战斗关卡底层搭建、关卡编辑工具的设计和跟进、怪物战斗 AI 底层的搭建、关卡内玩法机制的设计跟进及设计审核、关卡内容开放节奏规划、模板关卡的设计和制作，演示关卡的设计和跟进制作。",
+      "程序、美术及其他模块和关卡策划沟通工作流程的搭建。",
+      "关卡策划工作内容安排，进度管理。关卡策划组工作内容审核，修改方案提出。"
+    ],
+    screenshots: [],
+    videos: [],
+    downloads: [
+      { title: "立体战棋场景展示关 · 多区域无限移动距离版本", file: "PSH（2021-2023）/PSH立体战棋场景展示关-多区域无限移动距离版本.mp4", size: "0.28 GB" },
+      { title: "立体战棋场景展示关 · 传统战棋版本", file: "PSH（2021-2023）/PSH立体战棋场景展示关-传统战棋版本.mp4", size: "0.54 GB" },
+      { title: "战棋版本 · 断桥大鸟", file: "PSH（2021-2023）/PSH战棋版本-断桥大鸟.wmv", size: "0.65 GB" },
+      { title: "战棋转传统回合制版本 · 断桥大鸟", file: "PSH（2021-2023）/PSH战棋转传统回合制版本-断桥大鸟.wmv", size: "0.37 GB" },
+      { title: "剧情关 · 沙漠", file: "PSH（2021-2023）/PSH-剧情关-沙漠.wmv", size: "0.95 GB" }
+    ],
+    attachments: [
+      { title: "战棋版-关卡编辑器", file: "战棋版-关卡编辑器.xlsx", saveName: "战棋版-关卡编辑器.xlsx", size: "225 KB" },
+      { title: "PSH关卡难度二维表", file: "PSH关卡难度二维表.xlsx", saveName: "PSH关卡难度二维表.xlsx", size: "13 KB" },
+      { title: "PSH关卡设计备忘辅助书", file: "PSH关卡设计备忘辅助书.xmind", saveName: "PSH关卡设计备忘辅助书.xmind", size: "229 KB" }
+    ]
+  },
+  {
+    id: "linglong",
+    title: "灵笼",
+    category: "IP 改 MMORPG 手游",
+    year: "2020.10 – 2021.5",
+    summary: "IP 改 MMORPG 手游。",
+    tags: ["关卡负责人", "关卡底层", "场景规划", "副本模板", "工作流搭建"],
+    accent: "#7c6cff",
+    cover: "images/covers/linglong.webp",
+    role: "关卡负责人",
+    duration: "2020.10 – 2021.5",
+    description: [
+      "本项目是在畅游天龙工作室任职期间参与的 IP 改 MMORPG 手游。",
+      "我在项目中担任关卡负责人，主要负责关卡底层的搭建、关卡编辑工具的设计和跟进、Demo 关卡、演示关卡的设计和跟进制作、关卡机制的设计和跟进。",
+      "游戏内全部场景规划。美术和关卡策划沟通工作流程的搭建。副本设计案模板制定。",
+      "关卡策划工作内容安排，进度管理。关卡策划组工作内容审核。"
+    ],
+    screenshots: [],
+    videos: [],
+    downloads: [
+      { title: "飞船探索副本 Demo", file: "灵笼-飞船探索副本Demo.mp4", size: "1.11 GB" }
+    ],
+    clips: [],
+    attachments: []
+  },
+  {
+    id: "genesis",
+    title: "我的起源",
+    category: "半开放世界沙盒 MMORPG 手游",
+    year: "2019.5 – 2020.10",
+    summary: "半开放世界沙盒 MMORPG 手游。",
+    tags: ["上线项目", "大地图", "生态", "PVE 副本", "PVP玩法", "AI 行为树", "据点模板", "运营活动"],
+    accent: "#f9d77e",
+    cover: "images/covers/genesis.webp",
+    role: "关卡策划",
+    duration: "2019.5 – 2020.10",
+    description: [
+      "本项目是在完美世界乐逍遥工作室我的起源项目组任职期间参与研发的、腾讯发行的半开放世界沙盒 MMORPG 手游。",
+      "我在项目中担任关卡策划，负责部分大地图地形、生态、资源分布、解谜玩法等内容的设计与制作。负责各类 PVE 副本的设计与制作。节日活动、运营活动关卡玩法的设计与制作。",
+      "竞技场、公会战、跨服战中游戏所有 PVP 活动中关卡部分的设计与制作。",
+      "怪物 NPC 的 AI 行为树的设计与制作。",
+      "大世界公会据点模版的设计、制作和维护。至今还有可复用模块化关卡完美内部专利。"
+    ],
+    screenshots: [],
+    videos: [
+      { title: "副本-教派之巢", url: "https://www.bilibili.com/video/BV1UJ41167d6", source: "B 站" },
+      { title: "副本-变节者要塞", url: "https://www.bilibili.com/video/BV1gt411G7ms", source: "B 站" },
+      { title: "副本-荣光竞技场", url: "https://www.bilibili.com/video/BV1Sk4y1i7Kj", source: "B 站" },
+      { title: "大世界-祈望谷391年", url: "https://www.bilibili.com/video/BV1eN4y117ja", source: "B 站" },
+      { title: "大世界-祈望谷459年", url: "https://www.bilibili.com/video/BV1NJ411v7Tw", source: "B 站" },
+      { title: "大世界-祈望谷1506年", url: "https://www.bilibili.com/video/BV1Lu41187eg", source: "B 站" },
+      { title: "大世界-祈望谷1860年", url: "https://www.bilibili.com/video/BV1Kf421S74m", source: "B 站" },
+      { title: "公会战", url: "https://www.bilibili.com/video/BV1AJ411R7Ks", source: "B 站" },
+      { title: "跨服战", url: "https://www.bilibili.com/video/BV1e34y1T76K", source: "B 站" },
+      { title: "1v1竞技场", url: "https://www.bilibili.com/video/BV1B44y187LF", source: "B 站" }
+    ],
+    clips: [],
+    attachments: []
+  },
+  {
+    id: "shizhihen",
+    title: "时之痕 / 罪恶之域",
+    category: "高自由度开放世界 MMOARPG 手游",
+    year: "2018.6 – 2019.5",
+    summary: "高自由度开放世界 MMOARPG 手游。",
+    tags: ["PVE 副本", "大地图生态", "怪物设计", "怪物脚本", "BOSS 模板"],
+    accent: "#4dd6c1",
+    cover: "images/covers/shizhihen.webp",
+    role: "关卡策划",
+    duration: "2018.6 – 2019.5",
+    description: [
+      "本项目是在华清飞扬 MMORPG 部任职期间参与的高自由度开放世界 MMOARPG 手游。",
+      "我在项目中担任关卡策划，主要负责 PVE 副本的设计与制作，PVE 活动玩法关卡部分的设计与制作，怪物脚本，怪物战斗的设计与制作，BOSS 模板设计，关卡流程和怪物 AI 使用的脚本接口的跟进更新维护。",
+      "部分大地图生态设计。"
+    ],
+    screenshots: [],
+    videos: [],
+    clips: [],
+    attachments: [
+      { title: "罪恶之域BOSS模板分析", file: "罪恶之域BOSS模板分析.xlsx", saveName: "罪恶之域BOSS模板分析.xlsx", size: "11 MB" }
+    ]
+  },
+  {
+    id: "lingyu2",
+    title: "灵域 2",
+    category: "国风玄幻 MMORPG 手游",
+    year: "2017.7 – 2018.5",
+    summary: "由灵域小说、动漫 IP 授权改编的国风玄幻 MMORPG 手游。",
+    tags: ["上线项目", "装备副本", "挑战副本", "UIUE", "运营活动", "时装"],
+    accent: "#ff9f6e",
+    cover: "images/covers/lingyu2.webp",
+    role: "UI 策划、系统策划、关卡策划",
+    duration: "2017.7 – 2018.5",
+    description: [
+      "本项目是在赛亚人任职期间，主要参与的项目。该项目是由灵域小说、动漫 IP 授权改编的国风玄幻 MMORPG 手游。",
+      "我在项目中担任 UI 策划、系统策划、关卡策划。负责整个项目的 UI、UE 设计与版本中 UE 内容制作，2D 资源管理。充值、留存活动的优化设计、制作与跟进。付费时装设计。",
+      "装备副本和挑战副本的设计与制作，BOSS 及小怪行为的设计与制作，过场动画的设计与制作。"
+    ],
+    screenshots: [],
+    videos: [],
+    clips: [],
+    attachments: []
+  },
+  {
+    id: "tianyu",
+    title: "天谕手游",
+    category: "3D 幻想 MMORPG 手游",
+    year: "2016.12 – 2017.5",
+    summary: "由端游 IP 开发的 3D 幻想 MMORPG 手游作品。",
+    tags: ["上线项目", "客户端程序", "资源监测工具", "性能优化"],
+    accent: "#8ad1ff",
+    cover: "images/covers/tianyu.webp",
+    role: "客户端程序",
+    duration: "2016.12 – 2017.5",
+    description: [
+      "本项目是在网易杭州盘古工作室实习期间参与的，由端游 IP 开发的 3D 幻想 MMORPG 手游作品。",
+      "我在项目中担任客户端程序。我的主要任务是维护资源统计和资源监测工具，同时对该工具做更新和优化。",
+      "维护打包机正常运作，检测游戏性能消耗，协助改善游戏性能消耗等。"
+    ],
+    screenshots: [],
+    videos: [],
+    clips: [],
+    attachments: []
+  }
+];
+
+</script>
+  <script id="inline-main">
+/* ============================================================
+   渲染逻辑 —— 一般不用改这个文件，内容都在 data.js
+   ============================================================ */
+
+// 防止数据里的特殊字符破坏页面
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+// 把嵌入地址转成可直接打开的观看页
+function videoPageUrl(url) {
+  const u = String(url || "");
+  const yt = u.match(/youtube\.com\/embed\/([\w-]+)/);
+  if (yt) return "https://www.youtube.com/watch?v=" + yt[1];
+  const bv = u.match(/[?&]bvid=([\w]+)/);
+  if (bv) return "https://www.bilibili.com/video/" + bv[1];
+  return u.replace(/^https?:/, "https:");
+}
+
+// 生成 SMH 媒体库只读下载直链（content_disposition=attachment 强制下载，保留原文件名）
+function smhDownloadUrl(file) {
+  if (!SMH_DOWNLOAD || !file) return "";
+  const path = String(file).split("/").map(function (seg) { return encodeURIComponent(seg); }).join("/");
+  return SMH_DOWNLOAD.host + "/api/v1/file/" + encodeURIComponent(SMH_DOWNLOAD.library) +
+    "/-/" + path + "?access_token=" + encodeURIComponent(SMH_DOWNLOAD.token) +
+    "&content_disposition=attachment&purpose=download";
+}
+
+function initials(name) {
+  if (/[\u4e00-\u9fa5]/.test(name)) return name.slice(0, 2);
+  return name.split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+}
+
+function renderChrome() {
+  const brand = document.getElementById("brand");
+  if (brand) brand.innerHTML = esc(SITE.brand || initials(SITE.name)) + "<span>.</span>";
+  const footerName = document.getElementById("footer-name");
+  if (footerName) footerName.textContent = SITE.name;
+  const footerYear = document.getElementById("footer-year");
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
+  document.title = document.title.replace("你的名字", SITE.name);
+}
+
+function tagHtml(tags) {
+  if (!tags || !tags.length) return "";
+  return '<div class="tags">' + tags.map(function (t) {
+    return '<span class="tag">' + esc(t) + "</span>";
+  }).join("") + "</div>";
+}
+
+function hasMedia(p) {
+  return (p.videos && p.videos.length) || (p.downloads && p.downloads.length) || p.webgl || (p.attachments && p.attachments.length);
+}
+
+/* ---------- 首页 ---------- */
+function initIndex() {
+  const grid = document.getElementById("project-grid");
+  if (!grid) return;
+
+  const qr = document.getElementById("wechat-qr");
+  if (qr && SITE.wechatQr) qr.setAttribute("data-src", SITE.wechatQr);
+
+  grid.innerHTML = PROJECTS.map(function (p) {
+    const monogram = p.cover ? "" : '<span class="cover-monogram">' + esc(p.title.slice(0, 2).toUpperCase()) + "</span>";
+    const badges = '<div class="card-badges"><span class="badge">' + esc(p.year) + "</span>" +
+      (hasMedia(p) ? '<span class="badge badge-play">▶ 有料</span>' : "") + "</div>";
+    const coverAttr = p.cover
+      ? ' data-cover="' + esc(p.cover) + '"'
+      : ' style="background:radial-gradient(circle at 28% 22%, ' + esc(p.accent) + '66, transparent 62%),linear-gradient(135deg, #1b2030, #0c0f16)"';
+    return '<a class="card" style="--card-accent:' + esc(p.accent) + '" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<div class="card-cover"' + coverAttr + '>' + monogram + badges + "</div>" +
+      '<div class="card-body">' +
+        '<p class="card-cat">' + esc(p.category) + "</p>" +
+        "<h3>" + esc(p.title) + "</h3>" +
+        '<p class="card-summary">' + esc(p.summary) + "</p>" +
+        tagHtml(p.tags) +
+      "</div></a>";
+  }).join("");
+}
+
+// 作品封面延迟加载：进入作品页时才把 data-cover 换成真实背景图
+function loadCovers() {
+  document.querySelectorAll(".card-cover[data-cover]").forEach(function (el) {
+    const url = el.getAttribute("data-cover");
+    if (url && !el.style.backgroundImage) {
+      el.style.backgroundImage = "url('" + url + "')";
+      el.removeAttribute("data-cover");
+    }
+  });
+}
+
+/* ---------- 详情页 ---------- */
+function initDetail() {
+  const detail = document.getElementById("detail");
+  if (!detail) return;
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  const index = PROJECTS.findIndex(function (p) { return p.id === id; });
+  if (index === -1) {
+    detail.innerHTML = '<div class="empty-state"><h2>没有找到这个项目</h2><p>回到作品列表看看吧。</p></div>';
+    return;
+  }
+
+  const p = PROJECTS[index];
+  document.title = p.title + " · " + SITE.name;
+  detail.style.setProperty("--card-accent", p.accent);
+
+  let html = '<header class="detail-head">' +
+    '<p class="eyebrow">' + esc(p.category) + " · " + esc(p.year) + "</p>" +
+    "<h1>" + esc(p.title) + "</h1>" +
+    '<p class="summary">' + esc(p.summary) + "</p>" +
+    '<dl class="detail-meta">' +
+      "<div><dt>职责</dt><dd>" + esc(p.role) + "</dd></div>" +
+      "<div><dt>周期</dt><dd>" + esc(p.duration) + "</dd></div>" +
+      "<div><dt>标签</dt><dd>" + esc((p.tags || []).join(" / ")) + "</dd></div>" +
+    "</dl></header>";
+
+  html += '<div class="detail-body">';
+
+  // 试玩（如有 WebGL 构建）
+  if (p.webgl) {
+    html += '<section class="detail-block">' +
+      "<h2>浏览器试玩</h2>" +
+      '<div class="embed-bar"><span class="hint">Unity WebGL · 建议用桌面浏览器，首次加载需要几十秒</span>' +
+      '<button class="btn" type="button" onclick="var f=document.getElementById(\'webgl-frame\');f&&f.requestFullscreen&&f.requestFullscreen()">全屏</button></div>' +
+      '<div class="embed-frame" id="webgl-frame"><iframe src="' + esc(p.webgl) +
+      '" title="' + esc(p.title) + ' WebGL 试玩" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>' +
+      "</section>";
+  }
+
+  // 视频原文件下载（优先级更高，放在玩家视频之前）
+  if (p.downloads && p.downloads.length) {
+    html += '<section class="detail-block"><h2>视频文件下载</h2>' +
+      '<p class="hint">' + esc(SMH_DOWNLOAD.note) + '</p><div class="download-list">' +
+      p.downloads.map(function (d) {
+        const url = /^https?:\/\//i.test(d.file) ? d.file : smhDownloadUrl(d.file);
+        const save = d.saveName ? ' download="' + esc(d.saveName) + '"' : "";
+        return '<a class="download-link" href="' + esc(url) + '"' + save + ' rel="noopener">' +
+          '<span class="file-icon">↓</span><span class="dtitle">' + esc(d.title) + '</span>' +
+          (d.size ? '<span class="dsize">' + esc(d.size) + '</span>' : "") +
+          '<span class="daction">下载 ↓</span></a>';
+      }).join("") + "</div></section>";
+  }
+
+  // 设计文档下载（优先级更高，放在玩家视频之前）
+  if (p.attachments && p.attachments.length) {
+    html += '<section class="detail-block"><h2>工作及设计文档</h2><div class="attachment-list">' +
+      p.attachments.map(function (a) {
+        // 走 SMH 直链：content_disposition=attachment 让手机浏览器强制下载，而非在线打开
+        const url = /^https?:\/\//i.test(a.file) ? a.file : smhDownloadUrl(a.file);
+        const save = a.saveName ? ' download="' + esc(a.saveName) + '"' : " download";
+        return '<a class="attachment" href="' + esc(url) + '"' + save + ' rel="noopener"><span class="file-icon">↓</span>' +
+          '<span class="dtitle">' + esc(a.title) + '</span>' +
+          (a.size ? '<span class="dsize">' + esc(a.size) + '</span>' : "") +
+          '<span class="daction">下载 ↓</span></a>';
+      }).join("") + "</div></section>";
+  }
+
+  // 视频只放可点击链接（iframe 在内嵌预览环境常被拦截）
+  if (p.videos && p.videos.length) {
+    html += '<section class="detail-block"><h2>玩家视频</h2>' +
+      '<p class="hint">点击标题在新窗口打开观看。</p><div class="video-list">' +
+      p.videos.map(function (v) {
+        return '<a class="video-link" href="' + esc(videoPageUrl(v.url)) +
+          '" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">' +
+          esc(v.title) + '</span><span class="src">' + esc(v.source || "视频链接") + " ↗</span></a>";
+      }).join("") + "</div></section>";
+  }
+
+  // 截图
+  if (p.screenshots && p.screenshots.length) {
+    html += '<section class="detail-block"><h2>' + esc(p.screenshotTitle || "截图") + '</h2><div class="gallery">' +
+      p.screenshots.map(function (src) {
+        return '<img src="' + esc(src) + '" alt="' + esc(p.title) + ' 截图" loading="lazy">';
+      }).join("") + "</div></section>";
+  }
+
+  if (p.external) {
+    html += '<section class="detail-block"><a class="btn btn-primary" href="' + esc(p.external) +
+      '" target="_blank" rel="noopener">查看项目链接 ↗</a></section>';
+  }
+
+  // 项目介绍与我的职责放在最后
+  if (p.description && p.description.length) {
+    html += '<section class="detail-block"><h2>项目中的工作内容</h2>' +
+      p.description.map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("") +
+      "</section>";
+  }
+
+  html += "</div>";
+  detail.innerHTML = html;
+
+  const nav = document.getElementById("detail-nav");
+  const prev = PROJECTS[index - 1];
+  const next = PROJECTS[index + 1];
+  nav.innerHTML =
+    (prev ? '<a href="project.html?id=' + encodeURIComponent(prev.id) + '">← ' + esc(prev.title) + "</a>" : "<span></span>") +
+    (next ? '<a href="project.html?id=' + encodeURIComponent(next.id) + '">' + esc(next.title) + " →</a>" : "<span></span>");
+}
+
+/* ---------- 场景首页：页签视图切换 ---------- */
+function initViews() {
+  const views = document.querySelectorAll(".view");
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+  if (!views.length || !links.length) return;
+
+  function activate(id, updateHash) {
+    views.forEach(function (v) { v.classList.toggle("active", v.id === id); });
+    links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    // 按需加载：只在该页签被打开时才拉取 heavier 资源
+    if (id === "works") loadCovers();
+    if (id === "contact") {
+      const qr = document.getElementById("wechat-qr");
+      if (qr && qr.getAttribute("data-src") && !qr.src) qr.src = qr.getAttribute("data-src");
+    }
+    if (id === "resume") {
+      const frame = document.getElementById("resume-frame");
+      if (frame && frame.getAttribute("data-src") && !frame.src) frame.src = frame.getAttribute("data-src");
+    }
+    if (updateHash && history.replaceState) history.replaceState(null, "", "#" + id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      activate(a.getAttribute("href").slice(1), true);
+    });
+  });
+
+  window.addEventListener("hashchange", function () {
+    const id = window.location.hash.slice(1);
+    let valid = false;
+    views.forEach(function (v) { if (v.id === id) valid = true; });
+    if (valid) activate(id, false);
+  });
+
+  const hash = window.location.hash.slice(1);
+  let valid = false;
+  views.forEach(function (v) { if (v.id === hash) valid = true; });
+  activate(valid ? hash : "home", false);
+}
+
+/* ---------- 简历页签：让 iframe 自适应内容高度 ---------- */
+function initResume() {
+  const frame = document.getElementById("resume-frame");
+  if (!frame) return;
+  function fit() {
+    try {
+      const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !doc.body) return;
+      frame.style.height = Math.max(doc.body.scrollHeight, window.innerHeight - 64) + "px";
+    } catch (e) {
+      frame.style.height = Math.max(window.innerHeight - 64, 900) + "px";
+    }
+  }
+  frame.addEventListener("load", function () { fit(); setTimeout(fit, 300); });
+  window.addEventListener("resize", fit);
+}
+
+/* ---------- 酒保欢迎语：逐字打字 ---------- */
+const WELCOME = "欢迎光临，我的朋友，这里是关卡策划林雨熙的个人空间，简历和作品在上方页签。\n当然，您也可以随便逛逛";
+
+function initWelcome() {
+  const el = document.getElementById("welcome-text");
+  if (!el) return;
+  let i = 0;
+  setTimeout(function () {
+    const timer = setInterval(function () {
+      i += 1;
+      el.textContent = WELCOME.slice(0, i);
+      if (i >= WELCOME.length) clearInterval(timer);
+    }, 80);
+  }, 400);
+}
+
+renderChrome();
+initIndex();
+initDetail();
+initViews();
+initWelcome();
+initResume();
+
+</script>
 </body>
 </html>
